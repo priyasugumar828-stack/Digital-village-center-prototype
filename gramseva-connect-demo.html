@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GramSeva Connect – Smart Village Digital Service Discovery</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN SYSTEM TOKENS
+   ============================================================ */
+:root {
+  --primary:        #2563EB;
+  --primary-dark:   #1d4ed8;
+  --primary-light:  #EFF6FF;
+  --secondary:      #10B981;
+  --secondary-dark: #059669;
+  --secondary-light:#ECFDF5;
+  --bg:             #F8FAFC;
+  --white:          #FFFFFF;
+  --border:         #E5E7EB;
+  --text:           #111827;
+  --text-sec:       #6B7280;
+  --danger:         #EF4444;
+  --danger-light:   #FEF2F2;
+  --warning:        #F59E0B;
+  --warning-light:  #FFFBEB;
+  --success:        #22C55E;
+  --success-light:  #F0FDF4;
+  --purple:         #8B5CF6;
+  --purple-light:   #F5F3FF;
+  --orange:         #F97316;
+  --orange-light:   #FFF7ED;
+  --shadow-sm:      0 1px 3px rgba(0,0,0,.08);
+  --shadow-md:      0 4px 20px rgba(0,0,0,.08);
+  --shadow-lg:      0 8px 30px rgba(0,0,0,.12);
+  --shadow-xl:      0 20px 60px rgba(0,0,0,.15);
+  --r-sm:  8px;
+  --r-md:  12px;
+  --r-lg:  16px;
+  --r-xl:  20px;
+  --r-full:9999px;
+}
+body.dark {
+  --bg:       #0F172A;
+  --white:    #1E293B;
+  --border:   #334155;
+  --text:     #F1F5F9;
+  --text-sec: #94A3B8;
+  --primary-light:#1E3A5F;
+  --secondary-light:#064E3B;
+  --danger-light:#450A0A;
+  --warning-light:#451A03;
+  --success-light:#052E16;
+  --purple-light:#2E1065;
+  --orange-light:#431407;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:'Inter',sans-serif}
+input,select,textarea{font-family:'Inter',sans-serif}
+img{max-width:100%;display:block}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:var(--r-full)}
+
+.hidden{display:none!important}
+.fade-in{animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.flex{display:flex}
+.flex-col{display:flex;flex-direction:column}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.gap-4{gap:4px}.gap-6{gap:6px}.gap-8{gap:8px}.gap-10{gap:10px}.gap-12{gap:12px}.gap-16{gap:16px}.gap-20{gap:20px}
+.text-sm{font-size:13px}.text-xs{font-size:11px}.text-base{font-size:15px}.text-lg{font-size:18px}.text-xl{font-size:22px}.text-2xl{font-size:28px}.text-3xl{font-size:36px}
+.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-extrabold{font-weight:800}
+.text-primary{color:var(--primary)}.text-secondary{color:var(--secondary)}.text-muted{color:var(--text-sec)}.text-danger{color:var(--danger)}.text-success{color:var(--success)}.text-warning{color:var(--warning)}
+.mb-4{margin-bottom:4px}.mb-6{margin-bottom:6px}.mb-8{margin-bottom:8px}.mb-12{margin-bottom:12px}.mb-16{margin-bottom:16px}.mb-20{margin-bottom:20px}.mb-24{margin-bottom:24px}
+.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}.mt-20{margin-top:20px}
+.w-full{width:100%}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.grid-4{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid-4,.grid-3,.grid-2{grid-template-columns:1fr}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:var(--r-md);font-size:14px;font-weight:600;border:none;transition:all .15s;cursor:pointer;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-secondary{background:var(--secondary);color:#fff}
+.btn-secondary:hover{background:var(--secondary-dark)}
+.btn-outline{background:transparent;color:var(--text);border:1.5px solid var(--border)}
+.btn-outline:hover{background:var(--bg)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{background:#dc2626}
+.btn-ghost{background:transparent;color:var(--primary);border:none;padding:6px 10px;font-size:13px}
+.btn-ghost:hover{background:var(--primary-light)}
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:var(--r-sm)}
+.btn-lg{padding:13px 28px;font-size:16px;border-radius:var(--r-lg)}
+.btn-icon{width:36px;height:36px;padding:0;border-radius:var(--r-sm);background:var(--bg);border:1.5px solid var(--border);color:var(--text-sec);font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.btn-icon:hover{background:var(--white)}
+
+.input{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--r-md);font-size:14px;color:var(--text);background:var(--white);outline:none;transition:border-color .2s,box-shadow .2s}
+.input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.input::placeholder{color:var(--text-sec)}
+.label{display:block;font-size:13px;font-weight:500;color:var(--text);margin-bottom:6px}
+.form-group{margin-bottom:16px}
+.otp-row{display:flex;gap:10px;justify-content:center;margin:16px 0}
+.otp-input{width:48px;height:56px;border:1.5px solid var(--border);border-radius:var(--r-md);font-size:22px;font-weight:700;text-align:center;background:var(--white);color:var(--text);outline:none;transition:.2s}
+.otp-input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.search-bar{display:flex;align-items:center;gap:10px;background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-xl);padding:10px 16px;box-shadow:var(--shadow-sm)}
+.search-bar input{flex:1;border:none;outline:none;font-size:14px;background:transparent;color:var(--text)}
+.search-bar input::placeholder{color:var(--text-sec)}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--r-full);font-size:11px;font-weight:600}
+.badge-success{background:var(--success-light);color:#15803d}
+.badge-danger{background:var(--danger-light);color:#dc2626}
+.badge-warning{background:var(--warning-light);color:#d97706}
+.badge-primary{background:var(--primary-light);color:var(--primary)}
+.badge-purple{background:var(--purple-light);color:var(--purple)}
+.badge-orange{background:var(--orange-light);color:var(--orange)}
+.badge-muted{background:var(--bg);color:var(--text-sec);border:1px solid var(--border)}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+
+.card{background:var(--white);border-radius:var(--r-lg);box-shadow:var(--shadow-md);border:1px solid var(--border);overflow:hidden}
+.card-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:14px;font-weight:600;color:var(--text)}
+.card-body{padding:20px}
+.card-footer{padding:14px 20px;border-top:1px solid var(--border);background:var(--bg)}
+
+.stat-card{background:var(--white);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-md);border:1px solid var(--border);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.stat-card.blue::before{background:linear-gradient(90deg,var(--primary),#60a5fa)}
+.stat-card.green::before{background:linear-gradient(90deg,var(--secondary),#6ee7b7)}
+.stat-card.orange::before{background:linear-gradient(90deg,var(--orange),#fbbf24)}
+.stat-card.red::before{background:linear-gradient(90deg,var(--danger),#f87171)}
+.stat-card.purple::before{background:linear-gradient(90deg,var(--purple),#a78bfa)}
+.stat-icon{width:48px;height:48px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.stat-label{font-size:12px;font-weight:500;color:var(--text-sec);text-transform:uppercase;letter-spacing:.5px}
+.stat-value{font-size:32px;font-weight:800;color:var(--text);line-height:1}
+.stat-delta{font-size:12px;font-weight:500;display:flex;align-items:center;gap:4px}
+.delta-up{color:var(--success)}
+.delta-down{color:var(--danger)}
+
+.glass{background:rgba(255,255,255,.15);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.2)}
+.glass-dark{background:rgba(0,0,0,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1)}
+
+.sidebar{width:240px;background:var(--white);border-right:1px solid var(--border);height:100vh;position:fixed;top:0;left:0;z-index:200;display:flex;flex-direction:column;transition:width .25s,transform .25s}
+.sidebar-logo{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.sidebar-logo-icon{width:36px;height:36px;border-radius:var(--r-md);background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sidebar-logo-text{font-size:15px;font-weight:700;color:var(--text)}
+.sidebar-logo-sub{font-size:10px;color:var(--text-sec)}
+.sidebar-nav{flex:1;padding:12px 10px;overflow-y:auto}
+.nav-section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-sec);padding:10px 10px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--r-md);cursor:pointer;color:var(--text-sec);font-size:13px;font-weight:500;transition:all .15s;margin-bottom:2px;position:relative}
+.nav-item:hover{background:var(--bg);color:var(--text)}
+.nav-item.active{background:var(--primary-light);color:var(--primary)}
+.nav-item.active .nav-icon{color:var(--primary)}
+.nav-icon{font-size:17px;width:22px;text-align:center;flex-shrink:0;transition:color .15s}
+.nav-badge{margin-left:auto;background:var(--danger);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:var(--r-full);min-width:20px;text-align:center}
+.sidebar-footer{padding:14px;border-top:1px solid var(--border)}
+.user-pill{display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--r-md);cursor:pointer;transition:.15s}
+.user-pill:hover{background:var(--bg)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.user-name{font-size:13px;font-weight:600}
+.user-role{font-size:11px;color:var(--text-sec)}
+
+.topbar{height:60px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:12px;position:sticky;top:0;z-index:100}
+.topbar-title{font-size:17px;font-weight:700;flex:1}
+.topbar-badge{padding:4px 12px;border-radius:var(--r-full);font-size:11px;font-weight:700;letter-spacing:.5px}
+
+.app-layout{display:flex;min-height:100vh}
+.app-main{margin-left:240px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.page{padding:24px;flex:1}
+@media(max-width:768px){.sidebar{transform:translateX(-100%)}.app-main{margin-left:0}}
+
+#portal-landing{min-height:100vh;background:linear-gradient(135deg,#0d4fa0 0%,#1a6fc4 45%,#059669 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;position:relative;overflow:hidden}
+#portal-landing::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.portal-hero{text-align:center;color:#fff;margin-bottom:48px;position:relative;z-index:2}
+.portal-logo{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:24px}
+.portal-logo-icon{width:64px;height:64px;border-radius:var(--r-xl);background:rgba(255,255,255,.15);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-size:32px;border:2px solid rgba(255,255,255,.3)}
+.portal-logo-text h1{font-size:32px;font-weight:800;letter-spacing:-1px}
+.portal-logo-text p{font-size:13px;opacity:.8;margin-top:2px}
+.portal-tagline{font-size:16px;opacity:.85;max-width:480px;line-height:1.7;margin:0 auto}
+.portal-stats{display:flex;gap:32px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.portal-stat{text-align:center}
+.portal-stat-val{font-size:26px;font-weight:800}
+.portal-stat-label{font-size:11px;opacity:.7}
+.portal-cards{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;position:relative;z-index:2}
+.portal-card{background:rgba(255,255,255,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);border-radius:var(--r-xl);padding:32px 28px;width:260px;text-align:center;cursor:pointer;transition:all .2s;color:#fff}
+.portal-card:hover{background:rgba(255,255,255,.22);transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.2)}
+.portal-card-icon{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 18px;border:2px solid rgba(255,255,255,.25)}
+.portal-card h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.portal-card p{font-size:13px;opacity:.8;line-height:1.6}
+.portal-card-btn{display:inline-flex;align-items:center;gap:6px;margin-top:20px;background:rgba(255,255,255,.2);padding:8px 20px;border-radius:var(--r-full);font-size:13px;font-weight:600;transition:.15s}
+.portal-card:hover .portal-card-btn{background:rgba(255,255,255,.35)}
+.portal-footer{margin-top:40px;color:rgba(255,255,255,.5);font-size:12px;position:relative;z-index:2;text-align:center}
+
+.auth-page{min-height:100vh;display:flex;background:var(--bg)}
+.auth-left{flex:1;display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.auth-left-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center;color:#fff;z-index:2}
+.auth-brand{font-size:26px;font-weight:800;margin-bottom:8px}
+.auth-desc{font-size:14px;opacity:.85;line-height:1.7;max-width:300px}
+.auth-features{margin-top:32px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.auth-feature{display:flex;align-items:center;gap:12px;font-size:13px;opacity:.9}
+.auth-feature-icon{width:32px;height:32px;border-radius:var(--r-sm);background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}
+.auth-right{width:460px;display:flex;align-items:center;justify-content:center;padding:32px;background:var(--bg)}
+.auth-box{background:var(--white);border-radius:var(--r-xl);padding:40px;width:100%;box-shadow:var(--shadow-xl);border:1px solid var(--border)}
+.auth-box h2{font-size:24px;font-weight:700;margin-bottom:6px}
+.auth-box .auth-subtitle{font-size:14px;color:var(--text-sec);margin-bottom:28px}
+.auth-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--primary);cursor:pointer;margin-bottom:20px;font-weight:500;border:none;background:none;padding:0}
+.auth-back:hover{text-decoration:underline}
+@media(max-width:768px){.auth-left{display:none}.auth-right{width:100%}}
+
+.table-wrap{overflow-x:auto;border-radius:var(--r-lg)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 14px;font-size:11px;font-weight:700;color:var(--text-sec);text-transform:uppercase;letter-spacing:.5px;background:var(--bg);border-bottom:1px solid var(--border)}
+td{padding:13px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tbody tr{transition:background .1s}
+tbody tr:hover{background:var(--bg)}
+.td-avatar{display:flex;align-items:center;gap:10px}
+.td-avatar-icon{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.td-main{font-weight:600;font-size:13px}
+.td-sub{font-size:11px;color:var(--text-sec)}
+
+.bar-chart{padding:4px 0}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.bar-label{width:90px;font-size:12px;color:var(--text-sec);flex-shrink:0;text-align:right}
+.bar-track{flex:1;height:10px;background:var(--bg);border-radius:var(--r-full);overflow:hidden;border:1px solid var(--border)}
+.bar-fill{height:100%;border-radius:var(--r-full);transition:width .8s cubic-bezier(.4,0,.2,1)}
+.bar-val{width:42px;font-size:12px;font-weight:600;color:var(--text)}
+.donut-wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.donut-legend{flex:1;min-width:140px}
+.legend-item{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:13px}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.legend-label{color:var(--text-sec);flex:1}
+.legend-value{font-weight:700;color:var(--text)}
+
+.progress-bar{height:8px;background:var(--bg);border-radius:var(--r-full);overflow:hidden;border:1px solid var(--border)}
+.progress-fill{height:100%;border-radius:var(--r-full);transition:width 1s ease}
+
+.map-container{background:linear-gradient(135deg,#e8f5e9,#e3f2fd);border-radius:var(--r-lg);position:relative;overflow:hidden}
+.map-bg{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(rgba(0,0,0,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.3) 1px,transparent 1px);background-size:50px 50px}
+.map-road-h{position:absolute;background:rgba(255,255,255,.8);height:6px;left:0;right:0;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.map-road-v{position:absolute;background:rgba(255,255,255,.8);width:6px;top:0;bottom:0;border-radius:3px;box-shadow:1px 0 4px rgba(0,0,0,.15)}
+.map-pin{position:absolute;transform:translate(-50%,-50%);cursor:pointer;z-index:10;transition:.2s}
+.map-pin:hover{transform:translate(-50%,-55%) scale(1.15)}
+.pin-bubble{background:#fff;border-radius:var(--r-full);padding:5px 12px;font-size:11px;font-weight:700;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:5px;white-space:nowrap;border:2px solid currentColor}
+.pin-user{color:var(--primary)}
+.pin-verified{color:var(--success)}
+.pin-unverified{color:var(--warning)}
+.map-controls{position:absolute;bottom:12px;right:12px;display:flex;flex-direction:column;gap:6px}
+.map-ctrl-btn{width:32px;height:32px;background:#fff;border-radius:var(--r-sm);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;border:none}
+.map-legend{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);border-radius:var(--r-md);padding:10px 14px;font-size:11px;box-shadow:var(--shadow-sm)}
+.map-legend-item{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.map-legend-item:last-child{margin-bottom:0}
+.map-legend-dot{width:8px;height:8px;border-radius:50%}
+
+.shop-card{background:var(--white);border-radius:var(--r-lg);border:1px solid var(--border);padding:16px;display:flex;gap:14px;cursor:pointer;transition:all .15s;box-shadow:var(--shadow-sm);flex-wrap:wrap}
+.shop-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);border-color:var(--primary)}
+.shop-img{width:70px;height:70px;border-radius:var(--r-md);background:linear-gradient(135deg,var(--primary-light),var(--secondary-light));display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;border:1px solid var(--border)}
+.shop-info{flex:1;min-width:200px}
+.shop-name{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.shop-category{font-size:12px;color:var(--text-sec);margin-top:2px}
+.shop-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:12px}
+.shop-meta span{display:flex;align-items:center;gap:3px}
+.verified-badge{background:var(--success-light);color:var(--success);font-size:10px;font-weight:700;padding:2px 8px;border-radius:var(--r-full);display:inline-flex;align-items:center;gap:3px}
+.shop-charge{background:var(--primary-light);color:var(--primary);font-size:11px;font-weight:600;padding:3px 8px;border-radius:var(--r-full)}
+.stars{display:flex;gap:1px;font-size:13px;color:#f59e0b}
+
+.ai-doc-preview{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;margin-bottom:12px}
+.ai-check-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.ai-check-row:last-child{border-bottom:none}
+.ai-check-icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ai-check-label{flex:1;font-size:13px;color:var(--text)}
+.ai-check-result{font-size:12px;font-weight:600}
+.ocr-text{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px;font-family:'Courier New',monospace;font-size:11px;color:var(--text-sec);line-height:1.8;margin-top:8px;white-space:pre-wrap}
+.ai-score-ring{display:flex;align-items:center;justify-content:center;flex-direction:column;width:90px;height:90px;border-radius:50%;border:6px solid var(--success);color:var(--success);flex-shrink:0}
+.ai-score-val{font-size:24px;font-weight:800;line-height:1}
+.ai-score-label{font-size:9px;font-weight:600;text-transform:uppercase;opacity:.7}
+
+.toggle{position:relative;width:42px;height:24px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:var(--border);border-radius:var(--r-full);cursor:pointer;transition:.3s}
+.toggle-slider::before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.3s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.toggle input:checked + .toggle-slider{background:var(--secondary)}
+.toggle input:checked + .toggle-slider::before{transform:translateX(18px)}
+
+#dark-toggle{position:fixed;bottom:24px;right:24px;z-index:9999;width:48px;height:48px;border-radius:50%;background:var(--text);color:var(--white);border:none;font-size:20px;box-shadow:var(--shadow-lg);transition:.2s;display:flex;align-items:center;justify-content:center}
+#dark-toggle:hover{transform:scale(1.1)}
+
+.step-wizard{display:flex;align-items:center;margin-bottom:28px}
+.step{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.step-circle{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border:2px solid var(--border);color:var(--text-sec);background:var(--white);transition:.3s}
+.step.active .step-circle{background:var(--primary);border-color:var(--primary);color:#fff}
+.step.done .step-circle{background:var(--success);border-color:var(--success);color:#fff}
+.step-label{font-size:10px;font-weight:500;color:var(--text-sec);text-align:center}
+.step.active .step-label,.step.done .step-label{color:var(--text)}
+.step-line{flex:1;height:2px;background:var(--border);margin-top:-20px;transition:.3s}
+.step-line.done{background:var(--success)}
+
+.review-card{background:var(--white);border-radius:var(--r-lg);padding:16px;border:1px solid var(--border);margin-bottom:12px}
+.review-header{display:flex;align-items:start;justify-content:space-between;margin-bottom:10px}
+.reviewer-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--primary));color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.review-text{font-size:13px;color:var(--text-sec);line-height:1.7}
+.review-shop-tag{font-size:11px;color:var(--primary);font-weight:600;margin-bottom:4px}
+
+.complaint-card{border-radius:var(--r-lg);padding:16px;border-left:4px solid;background:var(--white);box-shadow:var(--shadow-sm);margin-bottom:12px}
+.complaint-card.high{border-left-color:var(--danger)}
+.complaint-card.medium{border-left-color:var(--warning)}
+.complaint-card.low{border-left-color:var(--primary)}
+
+.notif-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.notif-item:last-child{border-bottom:none}
+.notif-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.notif-text{font-size:13px;color:var(--text);line-height:1.5}
+.notif-time{font-size:11px;color:var(--text-sec);margin-top:3px}
+
+.pricing-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px}
+.pricing-row:last-child{border-bottom:none}
+.pricing-service{font-size:13px;display:flex;align-items:center;gap:8px}
+.pricing-price{font-size:15px;font-weight:700;color:var(--text)}
+.pricing-edit{background:none;border:none;color:var(--primary);font-size:12px;font-weight:600;cursor:pointer;padding:4px 8px;border-radius:var(--r-sm)}
+.pricing-edit:hover{background:var(--primary-light)}
+
+.chip-group{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 14px;border-radius:var(--r-full);font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);color:var(--text-sec);background:var(--white);transition:.15s}
+.chip:hover,.chip.selected{background:var(--primary);border-color:var(--primary);color:#fff}
+
+.service-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px}
+.service-row:last-child{border-bottom:none}
+.service-info{display:flex;align-items:center;gap:10px}
+.service-emoji{width:38px;height:38px;border-radius:var(--r-md);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:18px}
+
+.upload-zone{border:2px dashed var(--border);border-radius:var(--r-lg);padding:28px;text-align:center;cursor:pointer;transition:.2s;background:var(--bg)}
+.upload-zone:hover{border-color:var(--primary);background:var(--primary-light)}
+.upload-icon{font-size:36px;margin-bottom:10px}
+.upload-title{font-size:14px;font-weight:600;margin-bottom:4px}
+.upload-sub{font-size:12px;color:var(--text-sec)}
+.uploaded-doc{background:var(--white);border:1.5px solid var(--success);border-radius:var(--r-md);padding:12px 16px;display:flex;align-items:center;gap:12px;margin-top:10px}
+
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.section-label{font-size:15px;font-weight:700}
+.page-header{margin-bottom:24px}
+.page-header h1{font-size:24px;font-weight:800;letter-spacing:-.5px}
+.page-header p{font-size:14px;color:var(--text-sec);margin-top:4px}
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-sec);margin-bottom:6px}
+
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--success);animation:pulse 1.5s infinite;display:inline-block}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}50%{box-shadow:0 0 0 5px rgba(34,197,94,0)}}
+.live-badge{display:inline-flex;align-items:center;gap:6px;background:var(--success-light);color:var(--success);padding:4px 12px;border-radius:var(--r-full);font-size:11px;font-weight:700;white-space:nowrap}
+
+.shop-gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.gallery-thumb{border-radius:var(--r-md);background:linear-gradient(135deg,var(--primary-light),var(--secondary-light));height:80px;display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid var(--border)}
+.info-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.info-row:last-child{border-bottom:none}
+.info-icon{width:34px;height:34px;border-radius:var(--r-sm);background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+
+.timeline-item{display:flex;gap:12px;margin-bottom:16px}
+.timeline-dot-wrap{display:flex;flex-direction:column;align-items:center}
+.timeline-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.timeline-line{flex:1;width:2px;background:var(--border);margin:6px 0}
+.timeline-content{flex:1;padding-bottom:4px}
+.timeline-title{font-size:13px;font-weight:600}
+.timeline-sub{font-size:12px;color:var(--text-sec);margin-top:2px}
+.timeline-time{font-size:11px;color:var(--text-sec);margin-top:4px}
+
+.location-bar{background:var(--white);border:1px solid var(--border);border-radius:var(--r-md);padding:10px 16px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;box-shadow:var(--shadow-sm);margin-bottom:20px;flex-wrap:wrap}
+.location-bar .loc-icon{color:var(--primary);font-size:17px}
+
+.metric-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.metric-row:last-child{border-bottom:none}
+.metric-label{font-size:13px;color:var(--text-sec)}
+.metric-val{font-size:14px;font-weight:700}
+
+.tabs{display:flex;gap:2px;background:var(--bg);padding:4px;border-radius:var(--r-md);margin-bottom:20px;border:1px solid var(--border)}
+.tab{flex:1;padding:8px 14px;border-radius:var(--r-sm);font-size:13px;font-weight:500;cursor:pointer;color:var(--text-sec);text-align:center;transition:.15s;border:none;background:transparent}
+.tab.active{background:var(--white);color:var(--primary);font-weight:600;box-shadow:var(--shadow-sm)}
+.tab:hover:not(.active){color:var(--text);background:rgba(255,255,255,.5)}
+
+.toast-wrap{position:fixed;top:20px;right:20px;z-index:99999;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--white);border:1px solid var(--border);box-shadow:var(--shadow-lg);border-radius:var(--r-md);padding:12px 16px;font-size:13px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:10px;animation:fadeIn .2s ease;min-width:220px}
+.toast.success{border-left:4px solid var(--success)}
+.toast.error{border-left:4px solid var(--danger)}
+</style>
+</head>
+<body>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+<button id="dark-toggle" onclick="toggleDark()" title="Toggle dark mode">🌙</button>
+
+<!-- ============================================================
+     SECTION 1: PORTAL LANDING
+     ============================================================ -->
+<section id="section-portal">
+<div id="portal-landing">
+  <div class="portal-hero">
+    <div class="portal-logo">
+      <div class="portal-logo-icon">🏛️</div>
+      <div class="portal-logo-text">
+        <h1>GramSeva Connect</h1>
+        <p>Smart Village Digital Service Discovery Platform</p>
+      </div>
+    </div>
+    <p class="portal-tagline">Discover verified Aadhaar, PAN, CSC, Xerox and government service centers near you — real-time, trusted, Digital India.</p>
+    <div class="portal-stats">
+      <div class="portal-stat"><div class="portal-stat-val">25,600+</div><div class="portal-stat-label">Active Users</div></div>
+      <div class="portal-stat"><div class="portal-stat-val">8,400+</div><div class="portal-stat-label">Verified Centers</div></div>
+      <div class="portal-stat"><div class="portal-stat-val">142</div><div class="portal-stat-label">Districts</div></div>
+      <div class="portal-stat"><div class="portal-stat-val">98.4%</div><div class="portal-stat-label">Uptime</div></div>
+    </div>
+  </div>
+  <div class="portal-cards">
+    <div class="portal-card" onclick="goTo('admin-login')">
+      <div class="portal-card-icon">🛡️</div>
+      <h3>Admin Portal</h3>
+      <p>Dashboard, AI verification, user & shop management, analytics, complaints</p>
+      <div class="portal-card-btn">Enter Admin <span>→</span></div>
+    </div>
+    <div class="portal-card" onclick="goTo('shop-login')">
+      <div class="portal-card-icon">🏪</div>
+      <h3>Shop Owner Portal</h3>
+      <p>Register your center, manage services, pricing, hours and customer reviews</p>
+      <div class="portal-card-btn">Enter Shop <span>→</span></div>
+    </div>
+    <div class="portal-card" onclick="goTo('user-login')">
+      <div class="portal-card-icon">👤</div>
+      <h3>Citizen Portal</h3>
+      <p>Find verified Aadhaar, PAN, CSC & government service centers near you</p>
+      <div class="portal-card-btn">Find Services <span>→</span></div>
+    </div>
+  </div>
+  <div class="portal-footer">
+    © 2026 GramSeva Connect · Powered by Digital India · Ministry of Electronics & IT · <strong>This is a front-end demo with sample data</strong>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================
+     SECTION 2: ADMIN LOGIN
+     ============================================================ -->
+<section id="section-admin-login" class="hidden">
+<div class="auth-page">
+  <div class="auth-left" style="background:linear-gradient(135deg,#1e1b4b,#312e81,#1d4ed8)">
+    <div class="auth-left-overlay">
+      <div style="font-size:52px;margin-bottom:16px">🛡️</div>
+      <div class="auth-brand">Admin Portal</div>
+      <p class="auth-desc">Secure access to platform management, AI verification, analytics and user controls.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><div class="auth-feature-icon">🤖</div><span>AI-powered document verification</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">📊</div><span>Real-time analytics dashboard</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">✅</div><span>Shop approval workflow</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">🚨</div><span>Complaint management system</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-box fade-in">
+      <button class="auth-back" onclick="goTo('portal')">← Back to Portal</button>
+      <div style="font-size:36px;margin-bottom:12px">🛡️</div>
+      <h2>Admin Sign In</h2>
+      <p class="auth-subtitle">Secure OTP-based authentication required</p>
+      <div id="admin-login-form">
+        <div class="form-group">
+          <label class="label">Admin Email / Mobile</label>
+          <input class="input" type="text" id="admin-email" placeholder="admin@gramseva.in" value="admin@gramseva.in">
+        </div>
+        <div class="form-group">
+          <label class="label">Password</label>
+          <input class="input" type="password" placeholder="••••••••" value="demo1234">
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:13px">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--text-sec)">
+            <input type="checkbox" style="accent-color:var(--primary)"> Remember me
+          </label>
+          <a href="#" style="color:var(--primary);font-weight:500">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary w-full btn-lg" onclick="sendOtp('admin-otp-form','admin-login-form','admin-email')">Send OTP →</button>
+      </div>
+      <div id="admin-otp-form" class="hidden">
+        <button class="auth-back" onclick="showLogin('admin-login-form','admin-otp-form')">← Back</button>
+        <div style="text-align:center;margin-bottom:20px">
+          <div style="font-size:32px;margin-bottom:8px">📱</div>
+          <div style="font-weight:700;font-size:16px;margin-bottom:4px">Verify OTP</div>
+          <div style="font-size:13px;color:var(--text-sec)" id="admin-otp-dest">Code sent to admin@gramseva.in</div>
+        </div>
+        <div class="otp-row">
+          <input class="otp-input" maxlength="1" oninput="nextOtp(this)" value="1">
+          <input class="otp-input" maxlength="1" oninput="nextOtp(this)" value="2">
+          <input class="otp-input" maxlength="1" oninput="nextOtp(this)" value="3">
+          <input class="otp-input" maxlength="1" oninput="nextOtp(this)" value="4">
+          <input class="otp-input" maxlength="1" oninput="nextOtp(this)" value="5">
+          <input class="otp-input" maxlength="1" oninput="nextOtp(this)" value="6">
+        </div>
+        <div style="text-align:center;font-size:12px;color:var(--text-sec);margin-bottom:20px">Demo OTP pre-filled · Didn't receive? <a href="#" style="color:var(--primary);font-weight:600">Resend OTP</a></div>
+        <button class="btn btn-primary w-full btn-lg" onclick="loginSuccess('admin-dashboard','Welcome back, Admin')">Verify & Enter Admin →</button>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================
+     SECTION 3: ADMIN DASHBOARD
+     ============================================================ -->
+<section id="section-admin-dashboard" class="hidden">
+<div class="app-layout">
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">🏛️</div>
+      <div>
+        <div class="sidebar-logo-text">GramSeva</div>
+        <div style="font-size:10px;color:var(--text-sec)">Admin Panel</div>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <div class="nav-item active" onclick="showAdminPage('pg-dashboard',this)"><span class="nav-icon">📊</span><span>Dashboard</span></div>
+      <div class="nav-item" onclick="showAdminPage('pg-analytics',this)"><span class="nav-icon">📈</span><span>Analytics</span></div>
+      <div class="nav-section-label">Verification</div>
+      <div class="nav-item" onclick="showAdminPage('pg-verification',this)"><span class="nav-icon">✅</span><span>Shop Verification</span><span class="nav-badge">12</span></div>
+      <div class="nav-item" onclick="showAdminPage('pg-ai-verification',this)"><span class="nav-icon">🤖</span><span>AI Verification</span></div>
+      <div class="nav-section-label">Management</div>
+      <div class="nav-item" onclick="showAdminPage('pg-users',this)"><span class="nav-icon">👥</span><span>Users</span></div>
+      <div class="nav-item" onclick="showAdminPage('pg-shops',this)"><span class="nav-icon">🏪</span><span>Shops</span></div>
+      <div class="nav-item" onclick="showAdminPage('pg-complaints',this)"><span class="nav-icon">🚨</span><span>Complaints</span><span class="nav-badge">5</span></div>
+      <div class="nav-item" onclick="showAdminPage('pg-reviews-mod',this)"><span class="nav-icon">⭐</span><span>Review Moderation</span></div>
+      <div class="nav-item" onclick="showAdminPage('pg-categories',this)"><span class="nav-icon">🏷️</span><span>Categories</span></div>
+      <div class="nav-section-label">System</div>
+      <div class="nav-item" onclick="showAdminPage('pg-reports',this)"><span class="nav-icon">📋</span><span>Reports</span></div>
+      <div class="nav-item" onclick="showAdminPage('pg-settings',this)"><span class="nav-icon">⚙️</span><span>Settings</span></div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-pill" onclick="goTo('portal')">
+        <div class="avatar">AD</div>
+        <div><div class="user-name">Admin User</div><div class="user-role">Super Admin · Sign Out</div></div>
+      </div>
+    </div>
+  </nav>
+  <div class="app-main">
+    <div class="topbar">
+      <div class="topbar-title" id="admin-page-title">Dashboard Overview</div>
+      <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+      <div style="flex:1"></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="btn-icon" style="position:relative" title="Notifications">🔔<span style="position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--danger);border:2px solid var(--white)"></span></button>
+        <button class="btn-icon" title="Search">🔍</button>
+        <button class="btn-icon" onclick="toggleDark()" title="Dark Mode">🌙</button>
+        <div class="avatar" style="cursor:default">AD</div>
+      </div>
+    </div>
+    <div class="page" id="admin-content"></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================
+     SECTION 4: SHOP LOGIN
+     ============================================================ -->
+<section id="section-shop-login" class="hidden">
+<div class="auth-page">
+  <div class="auth-left" style="background:linear-gradient(135deg,#431407,#9a3412,#ea580c)">
+    <div class="auth-left-overlay">
+      <div style="font-size:52px;margin-bottom:16px">🏪</div>
+      <div class="auth-brand">Shop Owner Portal</div>
+      <p class="auth-desc">Register your service center, manage listings, pricing and connect with thousands of citizens.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><div class="auth-feature-icon">📍</div><span>GPS-based location tagging</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">📄</div><span>AI document verification</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">💰</div><span>Manage pricing & services</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">⭐</div><span>Customer review dashboard</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-box fade-in">
+      <button class="auth-back" onclick="goTo('portal')">← Back to Portal</button>
+      <div style="font-size:36px;margin-bottom:12px">🏪</div>
+      <h2>Shop Owner Login</h2>
+      <p class="auth-subtitle">Sign in or register your service center</p>
+      <div class="tabs">
+        <div class="tab active" onclick="switchAuthTab(this,'shop-signin')">Sign In</div>
+        <div class="tab" onclick="switchAuthTab(this,'shop-signup')">Register</div>
+      </div>
+      <div id="shop-signin">
+        <div class="form-group"><label class="label">Mobile Number</label><input class="input" placeholder="+91 98765 43210" value="+91 98765 43210"></div>
+        <div class="form-group"><label class="label">Password</label><input class="input" type="password" placeholder="••••••••" value="demo1234"></div>
+        <button class="btn btn-primary w-full btn-lg" style="background:#ea580c" onclick="loginSuccess('shop-dashboard','Welcome back, Shop Owner')">Login → Shop Dashboard</button>
+      </div>
+      <div id="shop-signup" class="hidden">
+        <div class="form-group"><label class="label">Full Name</label><input class="input" placeholder="Shop owner name"></div>
+        <div class="form-group"><label class="label">Mobile Number</label><input class="input" placeholder="+91 98765 43210"></div>
+        <div class="form-group"><label class="label">Shop Name</label><input class="input" placeholder="Enter your shop name"></div>
+        <button class="btn w-full btn-lg" style="background:#ea580c;color:#fff" onclick="loginSuccess('shop-dashboard','Registration submitted! Welcome.')">Register & Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================
+     SECTION 5: SHOP DASHBOARD
+     ============================================================ -->
+<section id="section-shop-dashboard" class="hidden">
+<div class="app-layout">
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon" style="background:linear-gradient(135deg,#ea580c,#f97316)">🏪</div>
+      <div>
+        <div class="sidebar-logo-text">Sri Murugan CSC</div>
+        <div style="font-size:10px;color:var(--text-sec)">Shop Owner Panel</div>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section-label">My Center</div>
+      <div class="nav-item active" onclick="showShopPage('spg-dashboard',this)"><span class="nav-icon">📊</span><span>Dashboard</span></div>
+      <div class="nav-item" onclick="showShopPage('spg-registration',this)"><span class="nav-icon">📝</span><span>Registration</span></div>
+      <div class="nav-item" onclick="showShopPage('spg-profile',this)"><span class="nav-icon">🏪</span><span>Shop Profile</span></div>
+      <div class="nav-item" onclick="showShopPage('spg-services',this)"><span class="nav-icon">🛎️</span><span>Services</span></div>
+      <div class="nav-item" onclick="showShopPage('spg-pricing',this)"><span class="nav-icon">💰</span><span>Pricing</span></div>
+      <div class="nav-item" onclick="showShopPage('spg-hours',this)"><span class="nav-icon">🕐</span><span>Business Hours</span></div>
+      <div class="nav-item" onclick="showShopPage('spg-location',this)"><span class="nav-icon">📍</span><span>Location</span></div>
+      <div class="nav-section-label">Customers</div>
+      <div class="nav-item" onclick="showShopPage('spg-reviews',this)"><span class="nav-icon">⭐</span><span>Reviews</span></div>
+      <div class="nav-item" onclick="showShopPage('spg-docs',this)"><span class="nav-icon">📄</span><span>Documents</span></div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-pill" onclick="goTo('portal')">
+        <div class="avatar" style="background:linear-gradient(135deg,#ea580c,#f97316)">MK</div>
+        <div><div class="user-name">Murugan K.</div><div class="user-role">Shop Owner · Sign Out</div></div>
+      </div>
+    </div>
+  </nav>
+  <div class="app-main">
+    <div class="topbar">
+      <div class="topbar-title" id="shop-page-title">Shop Dashboard</div>
+      <div class="topbar-badge" style="background:var(--success-light);color:var(--success)">● VERIFIED</div>
+      <div style="flex:1"></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="btn-icon">🔔</button>
+        <button class="btn-icon" onclick="toggleDark()">🌙</button>
+        <div class="avatar" style="background:linear-gradient(135deg,#ea580c,#f97316)">MK</div>
+      </div>
+    </div>
+    <div class="page" id="shop-content"></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================
+     SECTION 6: USER LOGIN
+     ============================================================ -->
+<section id="section-user-login" class="hidden">
+<div class="auth-page">
+  <div class="auth-left" style="background:linear-gradient(135deg,#0d4fa0,#2563eb,#0d9488)">
+    <div class="auth-left-overlay">
+      <div style="font-size:52px;margin-bottom:16px">👤</div>
+      <div class="auth-brand">Citizen Portal</div>
+      <p class="auth-desc">Discover verified Aadhaar, PAN, CSC, Xerox and government service centers near you — instantly.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><div class="auth-feature-icon">📍</div><span>Real-time GPS location detection</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">✅</div><span>Only verified, trusted centers</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">🗺️</div><span>Interactive map navigation</span></div>
+        <div class="auth-feature"><div class="auth-feature-icon">⭐</div><span>Citizen reviews & ratings</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-box fade-in">
+      <button class="auth-back" onclick="goTo('portal')">← Back to Portal</button>
+      <div style="font-size:36px;margin-bottom:12px">👤</div>
+      <h2>Citizen Login</h2>
+      <p class="auth-subtitle">Sign in to find services near you</p>
+      <div class="tabs">
+        <div class="tab active" onclick="switchAuthTab(this,'user-signin')">Sign In</div>
+        <div class="tab" onclick="switchAuthTab(this,'user-signup')">Register</div>
+      </div>
+      <div id="user-signin">
+        <div class="form-group"><label class="label">Mobile Number</label><input class="input" placeholder="+91 98765 43210" value="+91 98765 43210"></div>
+        <div class="form-group"><label class="label">OTP / Password</label><input class="input" type="password" placeholder="Enter OTP or password" value="demo1234"></div>
+        <button class="btn btn-primary w-full btn-lg" onclick="loginSuccess('user-dashboard','Welcome back!')">Sign In & Find Services →</button>
+        <div style="text-align:center;margin-top:12px;font-size:13px;color:var(--text-sec)">Or sign in with <a href="#" style="color:var(--primary);font-weight:600" onclick="loginSuccess('user-dashboard','Signed in with Google');return false">Google</a></div>
+      </div>
+      <div id="user-signup" class="hidden">
+        <div class="form-group"><label class="label">Full Name</label><input class="input" placeholder="Your name"></div>
+        <div class="form-group"><label class="label">Mobile Number</label><input class="input" placeholder="+91 98765 43210"></div>
+        <div class="form-group"><label class="label">District</label>
+          <select class="input"><option>Select district...</option><option>Puducherry</option><option>Villupuram</option><option>Cuddalore</option><option>Karaikal</option><option>Chennai</option></select>
+        </div>
+        <button class="btn btn-primary w-full btn-lg" onclick="loginSuccess('user-dashboard','Account created! Welcome.')">Create Account & Explore →</button>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================
+     SECTION 7: USER DASHBOARD
+     ============================================================ -->
+<section id="section-user-dashboard" class="hidden">
+<div class="app-layout">
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">🏛️</div>
+      <div>
+        <div class="sidebar-logo-text">GramSeva</div>
+        <div style="font-size:10px;color:var(--text-sec)">Citizen Portal</div>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Discover</div>
+      <div class="nav-item active" onclick="showUserPage('upg-home',this)"><span class="nav-icon">🏠</span><span>Home</span></div>
+      <div class="nav-item" onclick="showUserPage('upg-map',this)"><span class="nav-icon">🗺️</span><span>Map View</span></div>
+      <div class="nav-item" onclick="showUserPage('upg-nearby',this)"><span class="nav-icon">📍</span><span>Nearby Centers</span></div>
+      <div class="nav-section-label">Services</div>
+      <div class="nav-item" onclick="showUserPage('upg-aadhaar',this)"><span class="nav-icon">🆔</span><span>Aadhaar Centers</span></div>
+      <div class="nav-item" onclick="showUserPage('upg-pan',this)"><span class="nav-icon">💳</span><span>PAN Centers</span></div>
+      <div class="nav-item" onclick="showUserPage('upg-csc',this)"><span class="nav-icon">🏛️</span><span>CSC Centers</span></div>
+      <div class="nav-item" onclick="showUserPage('upg-xerox',this)"><span class="nav-icon">🖨️</span><span>Xerox & Print</span></div>
+      <div class="nav-item" onclick="showUserPage('upg-internet',this)"><span class="nav-icon">🌐</span><span>Internet Cafés</span></div>
+      <div class="nav-item" onclick="showUserPage('upg-govt',this)"><span class="nav-icon">🏢</span><span>Govt Services</span></div>
+      <div class="nav-section-label">My Account</div>
+      <div class="nav-item" onclick="showUserPage('upg-favorites',this)"><span class="nav-icon">❤️</span><span>Favorites</span></div>
+      <div class="nav-item" onclick="showUserPage('upg-my-reviews',this)"><span class="nav-icon">⭐</span><span>My Reviews</span></div>
+      <div class="nav-item" onclick="showUserPage('upg-complaints-user',this)"><span class="nav-icon">📣</span><span>Complaints</span></div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-pill" onclick="goTo('portal')">
+        <div class="avatar">AK</div>
+        <div><div class="user-name">Arun Kumar</div><div class="user-role">Citizen · Sign Out</div></div>
+      </div>
+    </div>
+  </nav>
+  <div class="app-main">
+    <div class="topbar">
+      <div class="topbar-title" id="user-page-title">Home</div>
+      <div id="location-display" class="live-badge" style="font-size:11px">📍 Detecting...</div>
+      <div style="flex:1"></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="btn-icon">🔔</button>
+        <button class="btn-icon" onclick="toggleDark()">🌙</button>
+        <div class="avatar">AK</div>
+      </div>
+    </div>
+    <div class="page" id="user-content"></div>
+  </div>
+</div>
+</section>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+/* ===================== STATE ===================== */
+let userLat = 11.9416, userLng = 79.8083, locationName = 'Puducherry, Tamil Nadu';
+let currentSection = 'portal';
+let navActiveItem = {}; // remembers active nav item per section so deep links keep highlighting in sync
+
+const SHOPS = [
+  {id:1,name:'Sri Murugan CSC Center',cat:'CSC Center',emoji:'🏛️',dist:'0.3 km',rating:4.8,open:true,hours:'9 AM–7 PM',services:['Aadhaar','PAN','CSC','Certificates'],price:'₹30',verified:true,phone:'9876543210',address:'12, Anna Nagar, Villupuram – 605601',desc:'Authorized Common Service Centre providing Aadhaar, PAN card and government digital services.'},
+  {id:2,name:'Ravi Digital Services',cat:'Xerox & Printing',emoji:'🖨️',dist:'0.7 km',rating:4.5,open:true,hours:'8 AM–9 PM',services:['Xerox','Printing','Lamination','Scanning'],price:'₹5',verified:true,phone:'9876543211',address:'24, Market Street, Cuddalore – 607001',desc:'High-quality xerox, color printing, lamination and document scanning services.'},
+  {id:3,name:'Priya Aadhaar Enrolment',cat:'Aadhaar Center',emoji:'🆔',dist:'1.2 km',rating:4.6,open:false,hours:'10 AM–6 PM',services:['Aadhaar Enrolment','Aadhaar Update','UIDAI Services'],price:'₹0',verified:true,phone:'9876543212',address:'8, Gandhi Road, Puducherry – 605001',desc:'Authorized UIDAI Aadhaar enrolment and update center for all citizens.'},
+  {id:4,name:'Kumar Internet Café',cat:'Internet & Browsing',emoji:'🌐',dist:'1.5 km',rating:4.2,open:true,hours:'7 AM–10 PM',services:['Internet Browsing','Printing','Email','Form Filling'],price:'₹15',verified:false,phone:'9876543213',address:'56, Bus Stand Road, Karaikal – 609602',desc:'Fast internet browsing, government form filling and printing services.'},
+  {id:5,name:'Govt. Service Point',cat:'Government Services',emoji:'🏢',dist:'2.1 km',rating:4.9,open:true,hours:'9 AM–5 PM',services:['PAN','Aadhaar','Income Certificate','Caste Certificate'],price:'₹50',verified:true,phone:'9876543214',address:'Near Collectorate, Chennai – 600001',desc:'Official government service delivery point for certificates and ID services.'},
+  {id:6,name:'Raja PAN Services',cat:'PAN Center',emoji:'💳',dist:'2.5 km',rating:4.3,open:true,hours:'9 AM–6 PM',services:['New PAN','PAN Correction','PAN Reprint','e-PAN'],price:'₹107',verified:true,phone:'9876543215',address:'15, T. Nagar, Chennai – 600017',desc:'NSDL authorized PAN card application, correction and reprint services.'},
+];
+
+/* ===================== TOAST ===================== */
+function toast(msg, type) {
+  const wrap = document.getElementById('toast-wrap');
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type || 'success');
+  el.innerHTML = (type === 'error' ? '⚠️ ' : '✅ ') + msg;
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(() => el.remove(), 300); }, 2600);
+}
+
+/* ===================== ROUTING ===================== */
+function goTo(page) {
+  document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+  const map = {
+    'portal': 'section-portal',
+    'admin-login': 'section-admin-login',
+    'admin-dashboard': 'section-admin-dashboard',
+    'shop-login': 'section-shop-login',
+    'shop-dashboard': 'section-shop-dashboard',
+    'user-login': 'section-user-login',
+    'user-dashboard': 'section-user-dashboard',
+  };
+  const el = document.getElementById(map[page]);
+  if (el) { el.classList.remove('hidden'); el.classList.add('fade-in'); }
+  currentSection = page;
+  window.scrollTo(0,0);
+  if (page === 'admin-dashboard') { renderAdminPage('pg-dashboard'); }
+  if (page === 'shop-dashboard') { renderShopPage('spg-dashboard'); }
+  if (page === 'user-dashboard') { renderUserPage('upg-home'); detectLocation(); }
+}
+
+function loginSuccess(page, message) {
+  toast(message, 'success');
+  goTo(page);
+}
+
+/* ===================== AUTH HELPERS ===================== */
+function sendOtp(show, hide, emailFieldId) {
+  const emailEl = document.getElementById(emailFieldId);
+  if (emailEl) {
+    const dest = document.getElementById('admin-otp-dest');
+    if (dest) dest.textContent = 'Code sent to ' + (emailEl.value || 'admin@gramseva.in');
+  }
+  document.getElementById(hide).classList.add('hidden');
+  document.getElementById(show).classList.remove('hidden');
+  toast('OTP sent successfully (demo: pre-filled)', 'success');
+}
+function showLogin(show, hide) { document.getElementById(hide).classList.add('hidden'); document.getElementById(show).classList.remove('hidden'); }
+function nextOtp(el) { if (el.value && el.nextElementSibling) el.nextElementSibling.focus(); }
+function switchAuthTab(tab, contentId) {
+  tab.closest('.tabs').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  ['shop-signin','shop-signup','user-signin','user-signup'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.classList.add('hidden');
+  });
+  const el = document.getElementById(contentId); if (el) el.classList.remove('hidden');
+}
+
+/* ===================== REAL-TIME LOCATION ===================== */
+function detectLocation() {
+  const el = document.getElementById('location-display');
+  if (el) el.innerHTML = '<div class="live-dot"></div> 📍 Detecting your location...';
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(pos => {
+      userLat = pos.coords.latitude; userLng = pos.coords.longitude;
+      fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${userLat}&lon=${userLng}`)
+        .then(r => r.json()).then(d => {
+          const a = d.address || {};
+          locationName = (a.city || a.town || a.village || a.suburb || 'Your Area') + ', ' + (a.state || '');
+          updateLocationDisplays();
+          toast('Location detected: ' + locationName, 'success');
+        }).catch(() => { updateLocationDisplays(); });
+    }, (err) => {
+      updateLocationDisplays();
+      toast('Location access denied — showing default area (Puducherry)', 'error');
+    }, { enableHighAccuracy: true, timeout: 8000 });
+  } else {
+    updateLocationDisplays();
+  }
+}
+function updateLocationDisplays() {
+  const el = document.getElementById('location-display');
+  if (el) el.innerHTML = '📍 ' + locationName;
+  document.querySelectorAll('.loc-name').forEach(node => node.textContent = locationName);
+}
+
+/* ===================== DARK MODE ===================== */
+function toggleDark() {
+  document.body.classList.toggle('dark');
+  document.getElementById('dark-toggle').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+}
+
+/* ===================== ADMIN PAGES ===================== */
+function showAdminPage(pgId, navEl) {
+  document.querySelectorAll('#section-admin-dashboard .nav-item').forEach(n => n.classList.remove('active'));
+  if (navEl) navEl.classList.add('active');
+  renderAdminPage(pgId);
+}
+function renderAdminPage(pg) {
+  const titles = {'pg-dashboard':'Dashboard Overview','pg-analytics':'Analytics & Reports','pg-verification':'Shop Verification Queue','pg-ai-verification':'AI Document Verification','pg-users':'User Management','pg-shops':'Shop Management','pg-complaints':'Complaint Management','pg-reviews-mod':'Review Moderation','pg-categories':'Category Management','pg-reports':'Reports','pg-settings':'Settings & Security'};
+  const el = document.getElementById('admin-page-title'); if (el) el.textContent = titles[pg] || pg;
+  const content = document.getElementById('admin-content'); if (!content) return;
+  content.classList.add('fade-in');
+  const renders = { 'pg-dashboard': adminDashboard, 'pg-analytics': adminAnalytics, 'pg-verification': adminVerification, 'pg-ai-verification': adminAI, 'pg-users': adminUsers, 'pg-shops': adminShops, 'pg-complaints': adminComplaints, 'pg-reviews-mod': adminReviews, 'pg-categories': adminCategories, 'pg-reports': adminReports, 'pg-settings': adminSettings };
+  content.innerHTML = (renders[pg] || (() => '<p>Coming soon</p>'))();
+}
+
+function goToAiVerification() {
+  document.querySelectorAll('#section-admin-dashboard .nav-item').forEach(n => n.classList.remove('active'));
+  const items = document.querySelectorAll('#section-admin-dashboard .nav-item');
+  items.forEach(n => { if (n.textContent.includes('AI Verification')) n.classList.add('active'); });
+  renderAdminPage('pg-ai-verification');
+}
+function goToAdminPageByLabel(label) {
+  const items = document.querySelectorAll('#section-admin-dashboard .nav-item');
+  items.forEach(n => n.classList.remove('active'));
+  items.forEach(n => { if (n.textContent.includes(label)) { n.classList.add('active'); n.click(); } });
+}
+
+function adminDashboard() { return `
+<div class="page-header">
+  <div class="breadcrumb">🏠 Home / Dashboard</div>
+  <h1>Dashboard Overview</h1>
+  <p>Real-time platform monitoring and insights</p>
+</div>
+<div class="location-bar"><span class="loc-icon">📍</span> Platform serving: <strong class="loc-name">${locationName}</strong> and 141 more districts &nbsp;&nbsp;<div class="live-badge"><div class="live-dot"></div> LIVE DATA</div></div>
+<div class="grid-4 mb-24">
+  <div class="stat-card blue"><div style="display:flex;justify-content:space-between;align-items:start"><div class="stat-icon" style="background:#eff6ff">👥</div></div><div class="stat-label">Total Users</div><div class="stat-value">25,600</div><div class="stat-delta delta-up">↑ 12.4% this month</div></div>
+  <div class="stat-card green"><div class="stat-icon" style="background:#ecfdf5">🏪</div><div class="stat-label">Total Shops</div><div class="stat-value">8,400</div><div class="stat-delta delta-up">↑ 8.1% this month</div></div>
+  <div class="stat-card orange"><div class="stat-icon" style="background:#fff7ed">⏳</div><div class="stat-label">Pending Verifications</div><div class="stat-value">356</div><div class="stat-delta delta-down">↑ 42 today</div></div>
+  <div class="stat-card red"><div class="stat-icon" style="background:#fef2f2">🚨</div><div class="stat-label">Open Complaints</div><div class="stat-value">48</div><div class="stat-delta delta-down">5 high priority</div></div>
+</div>
+<div class="grid-4 mb-24">
+  <div class="stat-card green"><div class="stat-icon" style="background:#ecfdf5">✅</div><div class="stat-label">Approved Shops</div><div class="stat-value">7,811</div><div class="stat-delta delta-up">↑ 62 this week</div></div>
+  <div class="stat-card red"><div class="stat-icon" style="background:#fef2f2">❌</div><div class="stat-label">Rejected</div><div class="stat-value">233</div><div class="stat-delta" style="color:var(--text-sec)">↓ 8 this week</div></div>
+  <div class="stat-card purple"><div class="stat-icon" style="background:#f5f3ff">🔍</div><div class="stat-label">Daily Searches</div><div class="stat-value">4,821</div><div class="stat-delta delta-up">↑ 18% vs last week</div></div>
+  <div class="stat-card blue"><div class="stat-icon" style="background:#eff6ff">🗺️</div><div class="stat-label">Navigation Clicks</div><div class="stat-value">8,932</div><div class="stat-delta delta-up">↑ 34%</div></div>
+</div>
+<div class="grid-2 mb-24">
+  <div class="card"><div class="card-header"><div class="card-title">📊 Registrations (Last 7 Days)</div><button class="btn btn-ghost btn-sm" onclick="toast('Report exported (demo)')">Export</button></div>
+    <div class="card-body">
+      <div class="bar-chart">
+        ${[['Mon',72],['Tue',95],['Wed',84],['Thu',118],['Fri',103],['Sat',67],['Sun',45]].map(([d,v])=>`<div class="bar-row"><div class="bar-label">${d}</div><div class="bar-track"><div class="bar-fill" style="width:${v/1.18*100}%;background:linear-gradient(90deg,var(--primary),#60a5fa)"></div></div><div class="bar-val">${v}</div></div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div class="card"><div class="card-header"><div class="card-title">🍩 Shop Status Distribution</div></div>
+    <div class="card-body">
+      <div class="donut-wrap">
+        <svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="40" fill="none" stroke="var(--border)" stroke-width="18"/><circle cx="55" cy="55" r="40" fill="none" stroke="#22c55e" stroke-width="18" stroke-dasharray="161 91" stroke-dashoffset="0" transform="rotate(-90 55 55)" stroke-linecap="butt"/><circle cx="55" cy="55" r="40" fill="none" stroke="#ef4444" stroke-width="18" stroke-dasharray="37 215" stroke-dashoffset="-161" transform="rotate(-90 55 55)" stroke-linecap="butt"/><circle cx="55" cy="55" r="40" fill="none" stroke="#f59e0b" stroke-width="18" stroke-dasharray="54 198" stroke-dashoffset="-198" transform="rotate(-90 55 55)" stroke-linecap="butt"/><text x="55" y="50" text-anchor="middle" font-size="14" font-weight="800" fill="var(--text)">8,400</text><text x="55" y="64" text-anchor="middle" font-size="9" fill="var(--text-sec)">Total</text></svg>
+        <div class="donut-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div><div class="legend-label">Approved</div><div class="legend-value">7,811</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div><div class="legend-label">Rejected</div><div class="legend-value">233</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div><div class="legend-label">Pending</div><div class="legend-value">356</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header"><div class="card-title">🆕 Recent Verification Requests</div><button class="btn btn-primary btn-sm" onclick="goToAdminPageByLabel('Shop Verification')">View All →</button></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Shop</th><th>Owner</th><th>Category</th><th>Location</th><th>Submitted</th><th>AI Score</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      ${[['Sri Murugan CSC','Murugan K.','CSC Center','Villupuram','2h ago','94%','Pending'],['Ravi Digital','Ravi M.','Xerox & Print','Cuddalore','4h ago','87%','Pending'],['Priya Aadhaar','Priya S.','Aadhaar Center','Puducherry','6h ago','72%','Doc Missing'],['Kumar Net Café','Kumar R.','Internet Café','Karaikal','1d ago','96%','AI Passed'],['Govt Service Pt.','Govt Officials','Govt Services','Chennai','1d ago','98%','AI Passed']].map(([n,o,cat,loc,t,ai,st])=>`
+      <tr><td><div class="td-avatar"><div class="td-avatar-icon">${n.charAt(0)}</div><div><div class="td-main">${n}</div><div class="td-sub">New registration</div></div></div></td><td>${o}</td><td><span class="badge badge-primary">${cat}</span></td><td>${loc}</td><td style="color:var(--text-sec);font-size:12px">${t}</td>
+      <td><span style="font-weight:700;color:${parseInt(ai)>90?'var(--success)':parseInt(ai)>75?'var(--warning)':'var(--danger)'}">${ai}</span></td>
+      <td><span class="badge badge-${st==='AI Passed'?'success':st==='Doc Missing'?'danger':'warning'}">${st}</span></td>
+      <td style="display:flex;gap:6px"><button class="btn btn-secondary btn-sm" onclick="toast('${n} approved')">✓ Approve</button><button class="btn btn-outline btn-sm" onclick="toast('${n} rejected','error')">✕</button></td></tr>`).join('')}
+    </tbody>
+  </table></div>
+</div>`; }
+
+function adminAnalytics() { return `
+<div class="page-header"><h1>Analytics & Reports</h1><p>Platform performance, user growth and service metrics</p></div>
+<div class="grid-4 mb-24">
+  <div class="stat-card blue"><div class="stat-label">Daily Active Users</div><div class="stat-value">4,821</div><div class="stat-delta delta-up">↑ 18%</div></div>
+  <div class="stat-card green"><div class="stat-label">Searches Today</div><div class="stat-value">12,340</div><div class="stat-delta delta-up">↑ 22%</div></div>
+  <div class="stat-card orange"><div class="stat-label">Avg Rating</div><div class="stat-value">4.6 ⭐</div><div class="stat-delta delta-up">↑ 0.2 pts</div></div>
+  <div class="stat-card purple"><div class="stat-label">Verification Rate</div><div class="stat-value">93.2%</div><div class="stat-delta delta-up">↑ 1.4%</div></div>
+</div>
+<div class="grid-2 mb-24">
+  <div class="card"><div class="card-header"><div class="card-title">Most Searched Categories</div></div><div class="card-body">
+    ${[['🆔 Aadhaar Centers',82,'var(--primary)'],['🏛️ CSC Centers',68,'var(--secondary)'],['💳 PAN Centers',54,'var(--orange)'],['🖨️ Xerox Shops',47,'var(--purple)'],['🌐 Internet Cafés',32,'var(--danger)'],['🏢 Govt Services',28,'var(--warning)']].map(([l,v,c])=>`<div class="bar-row"><div class="bar-label" style="width:140px;text-align:left">${l}</div><div class="bar-track"><div class="bar-fill" style="width:${v}%;background:${c}"></div></div><div class="bar-val">${v}%</div></div>`).join('')}
+  </div></div>
+  <div class="card"><div class="card-header"><div class="card-title">District-wise Registrations</div></div><div class="card-body">
+    ${[['Puducherry',340],['Villupuram',280],['Cuddalore',210],['Karaikal',180],['Chennai',620],['Salem',150],['Madurai',200]].map(([d,v])=>`<div class="bar-row"><div class="bar-label" style="width:90px;text-align:left">${d}</div><div class="bar-track"><div class="bar-fill" style="width:${v/6.2}%;background:linear-gradient(90deg,var(--primary),var(--secondary))"></div></div><div class="bar-val">${v}</div></div>`).join('')}
+  </div></div>
+</div>
+<div class="grid-3">
+  <div class="card"><div class="card-header"><div class="card-title">Verification Success Rate</div></div><div class="card-body" style="text-align:center">
+    <svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="var(--border)" stroke-width="14"/><circle cx="60" cy="60" r="48" fill="none" stroke="var(--success)" stroke-width="14" stroke-dasharray="${0.932*301} ${(1-0.932)*301}" stroke-dashoffset="0" transform="rotate(-90 60 60)"/><text x="60" y="55" text-anchor="middle" font-size="20" font-weight="800" fill="var(--success)">93.2%</text><text x="60" y="70" text-anchor="middle" font-size="10" fill="var(--text-sec)">Success Rate</text></svg>
+  </div></div>
+  <div class="card"><div class="card-header"><div class="card-title">Platform Health</div></div><div class="card-body">
+    ${[['Server Uptime','98.4%','success'],['API Response','<120ms','success'],['AI Accuracy','94.6%','success'],['Error Rate','0.3%','warning']].map(([l,v,s])=>`<div class="metric-row"><div class="metric-label">${l}</div><div class="metric-val" style="color:var(--${s})">${v}</div></div>`).join('')}
+  </div></div>
+  <div class="card"><div class="card-header"><div class="card-title">Top Performing Districts</div></div><div class="card-body">
+    ${[['🥇 Chennai','620 shops'],['🥈 Puducherry','340 shops'],['🥉 Villupuram','280 shops'],['4. Cuddalore','210 shops'],['5. Karaikal','180 shops']].map(([d,v])=>`<div class="metric-row"><div class="metric-label">${d}</div><div class="metric-val">${v}</div></div>`).join('')}
+  </div></div>
+</div>`; }
+
+function adminVerification() { return `
+<div class="page-header"><h1>Shop Verification Queue</h1><p>Review, approve or reject shop registration requests</p></div>
+<div class="tabs"><div class="tab active">All (356)</div><div class="tab">Pending (280)</div><div class="tab">AI Passed (64)</div><div class="tab">Flagged (12)</div></div>
+<div class="card">
+  <div class="card-header"><div class="card-title">Verification Queue</div>
+    <div style="display:flex;gap:8px"><input class="input" placeholder="Search shops..." style="width:220px"><button class="btn btn-outline btn-sm">Filter</button></div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Shop Details</th><th>Owner / Phone</th><th>Category</th><th>District</th><th>Documents</th><th>AI Score</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+      ${[['Sri Murugan CSC','Murugan K.','9876543210','CSC Center','Villupuram','3/3','94%','Pending'],['Ravi Digital Svc','Ravi M.','8765432109','Xerox & Print','Cuddalore','3/3','87%','Pending'],['Priya Aadhaar Ctr','Priya S.','7654321098','Aadhaar Center','Puducherry','2/3','72%','Doc Missing'],['Kumar Internet','Kumar R.','6543210987','Internet Café','Karaikal','3/3','96%','AI Passed'],['Govt Service Pt.','Officials','5432109876','Govt Services','Chennai','3/3','98%','AI Passed'],['Raja PAN Svc','Raja M.','4321098765','PAN Center','Salem','2/3','68%','Doc Missing']].map(([n,o,ph,cat,dist,docs,score,st])=>`
+      <tr><td><div class="td-main">${n}</div><div class="td-sub">Submitted 2h ago</div></td>
+      <td><div>${o}</div><div style="font-size:11px;color:var(--text-sec)">📞 ${ph}</div></td>
+      <td><span class="badge badge-primary">${cat}</span></td><td>${dist}</td>
+      <td><span class="badge badge-${docs==='3/3'?'success':'warning'}">${docs} docs</span></td>
+      <td><span style="font-weight:700;font-size:14px;color:${parseInt(score)>90?'var(--success)':parseInt(score)>75?'var(--warning)':'var(--danger)'}">${score}</span></td>
+      <td><span class="badge badge-${st==='AI Passed'?'success':st==='Doc Missing'?'danger':'warning'}">${st}</span></td>
+      <td style="display:flex;gap:4px"><button class="btn btn-secondary btn-sm" onclick="goToAiVerification()">Review</button></td></tr>`).join('')}
+    </tbody>
+  </table></div>
+</div>`; }
+
+function adminAI() { return `
+<div class="page-header"><h1>AI Document Verification</h1><p>Automated AI-powered document analysis, OCR extraction and fraud detection</p></div>
+<div class="grid-2">
+  <div>
+    <div class="card mb-16">
+      <div class="card-header"><div class="card-title">📄 Document Previews</div></div>
+      <div class="card-body">
+        <div style="margin-bottom:12px"><div class="text-sm font-semibold mb-6">Aadhaar Card</div>
+          <div style="background:linear-gradient(135deg,#1e1b4b,#312e81);border-radius:var(--r-md);padding:18px;color:#fff;font-size:12px">
+            <div style="font-size:10px;opacity:.7;margin-bottom:6px">GOVERNMENT OF INDIA • आधार</div>
+            <div style="font-size:15px;font-weight:700;margin-bottom:2px">Murugan Krishnan</div>
+            <div style="opacity:.8">DOB: 15/08/1985 | Male</div>
+            <div style="font-size:18px;font-weight:800;letter-spacing:4px;margin-top:10px">XXXX XXXX 4821</div>
+          </div>
+          <div style="margin-top:8px"><span class="badge badge-success">✅ Aadhaar Detected & Valid Format</span></div>
+        </div>
+        <div style="margin-top:16px"><div class="text-sm font-semibold mb-6">Shop Photo</div>
+          <div style="background:linear-gradient(135deg,var(--primary-light),var(--secondary-light));border-radius:var(--r-md);padding:44px;text-align:center;font-size:44px">🏪</div>
+          <div style="margin-top:8px"><span class="badge badge-success">✅ Shop Photo Clear & Valid</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">📋 Verification History</div></div>
+      <div class="card-body" style="padding:12px 20px">
+        ${[{t:'AI Scan Completed',s:'Blur detection: CLEAR | Format: VALID',c:'success',time:'2 min ago'},{t:'OCR Extraction Done',s:'Name, DOB, UID extracted successfully',c:'success',time:'3 min ago'},{t:'Duplicate Check',s:'No duplicate found in database',c:'success',time:'3 min ago'},{t:'Face Match',s:'Face confidence: 87% (acceptable)',c:'warning',time:'4 min ago'},{t:'Document Uploaded',s:'3 documents received for review',c:'primary',time:'10 min ago'}].map((item,i,arr)=>`
+        <div class="timeline-item"><div class="timeline-dot-wrap"><div class="timeline-dot" style="background:var(--${item.c})"></div>${i<arr.length-1?'<div class="timeline-line"></div>':''}</div>
+        <div class="timeline-content"><div class="timeline-title">${item.t}</div><div class="timeline-sub">${item.s}</div><div class="timeline-time">${item.time}</div></div></div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="card mb-16">
+      <div class="card-header"><div class="card-title">🤖 AI Analysis Results</div><div class="live-badge"><div class="live-dot"></div>AI Processing</div></div>
+      <div class="card-body">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;padding:16px;background:var(--success-light);border-radius:var(--r-md);border:1px solid rgba(34,197,94,.2)">
+          <div class="ai-score-ring"><div class="ai-score-val">94%</div><div class="ai-score-label">AI Score</div></div>
+          <div><div style="font-size:15px;font-weight:700;color:var(--success)">✅ Recommended for Approval</div><div style="font-size:12px;color:var(--text-sec);margin-top:4px">All major checks passed. Minor face confidence warning.</div></div>
+        </div>
+        ${[['✅','Blur Detection','Document is clear and readable','CLEAR','success'],['✅','Missing Document Check','All 3 required documents present','COMPLETE','success'],['✅','Format Validation','Aadhaar format matches UIDAI standard','VALID','success'],['✅','Duplicate Detection','No duplicate record found','UNIQUE','success'],['⚠️','Face Match Confidence','Confidence slightly below threshold','87%','warning'],['✅','OCR Text Extraction','All fields extracted successfully','SUCCESS','success']].map(([icon,label,sub,result,c])=>`
+        <div class="ai-check-row">
+          <div class="ai-check-icon" style="background:var(--${c}-light)">${icon}</div>
+          <div style="flex:1"><div class="ai-check-label">${label}</div><div class="td-sub">${sub}</div></div>
+          <div class="ai-check-result" style="color:var(--${c})">${result}</div>
+        </div>`).join('')}
+        <div style="margin-top:16px">
+          <div class="text-sm font-semibold mb-6">OCR Extracted Text:</div>
+          <div class="ocr-text">Name........: MURUGAN KRISHNAN
+DOB.........: 15/08/1985
+Gender......: MALE
+UID.........: XXXX XXXX 4821
+Address.....: 12, Anna Nagar
+              Villupuram – 605601
+              Tamil Nadu, INDIA
+Issued by...: Government of India</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px">
+      <button class="btn btn-secondary btn-lg" style="flex:1" onclick="toast('Shop approved successfully')">✅ Approve Shop</button>
+      <button class="btn btn-danger btn-lg" style="flex:1" onclick="toast('Shop rejected','error')">❌ Reject</button>
+    </div>
+    <div style="margin-top:12px;text-align:center;font-size:12px;color:var(--text-sec)">Admin: admin@gramseva.in · Action will be logged</div>
+  </div>
+</div>`; }
+
+function adminUsers() { return `
+<div class="page-header"><h1>User Management</h1><p>Manage citizen accounts, activity and access</p></div>
+<div class="grid-4 mb-20">
+  <div class="stat-card blue"><div class="stat-label">Total Users</div><div class="stat-value">25,600</div></div>
+  <div class="stat-card green"><div class="stat-label">Active Today</div><div class="stat-value">4,821</div></div>
+  <div class="stat-card orange"><div class="stat-label">New This Month</div><div class="stat-value">1,240</div></div>
+  <div class="stat-card red"><div class="stat-label">Blocked</div><div class="stat-value">34</div></div>
+</div>
+<div class="card"><div class="card-header"><div class="card-title">All Users</div>
+  <div style="display:flex;gap:8px"><input class="input" placeholder="Search users..." style="width:200px"><button class="btn btn-primary btn-sm" onclick="toast('Export started (demo)')">Export CSV</button></div>
+</div>
+<div class="table-wrap"><table>
+  <thead><tr><th>User</th><th>Mobile</th><th>District</th><th>Joined</th><th>Reviews</th><th>Complaints</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+    ${[['Arun Kumar','AK','98765XXXXX','Puducherry','Jun 2026','3','0','Active'],['Priya Devi','PD','87654XXXXX','Villupuram','May 2026','1','1','Active'],['Ravi Shankar','RS','76543XXXXX','Cuddalore','Apr 2026','5','0','Active'],['Kavitha M.','KM','65432XXXXX','Karaikal','Mar 2026','0','0','Inactive'],['Suresh P.','SP','54321XXXXX','Chennai','Jan 2026','8','2','Active'],['Meena R.','MR','43210XXXXX','Salem','Dec 2025','2','0','Blocked']].map(([n,init,m,d,j,r,c,s])=>`
+    <tr><td><div class="td-avatar"><div class="td-avatar-icon">${init}</div><div class="td-main">${n}</div></div></td>
+    <td style="font-size:12px">${m}</td><td>${d}</td><td style="font-size:12px">${j}</td>
+    <td><span class="badge badge-primary">${r}</span></td><td><span class="badge badge-${c==='0'?'muted':'danger'}">${c}</span></td>
+    <td><span class="badge badge-${s==='Active'?'success':s==='Inactive'?'muted':'danger'}">${s}</span></td>
+    <td style="display:flex;gap:4px"><button class="btn btn-outline btn-sm" onclick="toast('Viewing ${n}')">View</button><button class="btn btn-sm" style="background:var(--danger-light);color:var(--danger);border:none" onclick="toast('${n} status updated')">${s==='Blocked'?'Unblock':'Block'}</button></td></tr>`).join('')}
+  </tbody>
+</table></div></div>`; }
+
+function adminShops() { return `
+<div class="page-header"><h1>Shop Management</h1></div>
+<div class="card"><div class="card-header"><div class="card-title">All Shops (8,400)</div><button class="btn btn-primary btn-sm" onclick="toast('Add shop form (demo)')">+ Add Shop</button></div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Shop</th><th>Category</th><th>Owner</th><th>District</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+    ${SHOPS.map(s=>`<tr><td><div class="td-avatar"><div class="td-avatar-icon">${s.emoji}</div><div><div class="td-main">${s.name}</div><div class="td-sub">${s.dist} away</div></div></div></td>
+    <td><span class="badge badge-primary">${s.cat}</span></td><td>Owner Name</td><td>TN District</td>
+    <td>⭐ ${s.rating}</td>
+    <td><span class="badge badge-${s.verified?'success':'warning'}">${s.verified?'Verified':'Pending'}</span></td>
+    <td style="display:flex;gap:4px"><button class="btn btn-outline btn-sm" onclick="toast('Editing ${s.name}')">Edit</button><button class="btn btn-ghost btn-sm" onclick="toast('Viewing ${s.name}')">View</button></td></tr>`).join('')}
+  </tbody>
+</table></div></div>`; }
+
+function adminComplaints() { return `
+<div class="page-header"><h1>Complaint Management</h1></div>
+<div class="grid-4 mb-20">
+  <div class="stat-card red"><div class="stat-label">Open</div><div class="stat-value">48</div></div>
+  <div class="stat-card orange"><div class="stat-label">High Priority</div><div class="stat-value">5</div></div>
+  <div class="stat-card green"><div class="stat-label">Resolved Today</div><div class="stat-value">12</div></div>
+  <div class="stat-card blue"><div class="stat-label">Avg Resolution</div><div class="stat-value">2.4d</div></div>
+</div>
+${[['Shop demands extra money from citizens','Kumar R.','Ravi Digital Services','High','Open'],['Shop listed as open but was closed during visit','Priya S.','Priya Aadhaar Centre','Medium','In Progress'],['Poor service quality and rude behavior','Arun K.','Sri Murugan CSC','Low','Resolved'],['Suspected fake Aadhaar documents submitted','System Flag','Kumar Net Café','High','Investigating']].map(([t,u,s,p,st])=>`
+<div class="complaint-card ${p.toLowerCase()}">
+  <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+    <div style="font-size:14px;font-weight:600">${t}</div>
+    <div style="display:flex;gap:6px"><span class="badge badge-${p==='High'?'danger':p==='Medium'?'warning':'primary'}">${p}</span><span class="badge badge-${st==='Open'?'danger':st==='Resolved'?'success':'warning'}">${st}</span></div>
+  </div>
+  <div style="font-size:12px;color:var(--text-sec)">By: <strong>${u}</strong> · Shop: <strong>${s}</strong></div>
+  <div style="margin-top:10px;display:flex;gap:8px"><button class="btn btn-primary btn-sm" onclick="toast('Response sent')">Respond</button><button class="btn btn-secondary btn-sm" onclick="toast('Marked resolved')">Mark Resolved</button><button class="btn btn-outline btn-sm" onclick="toast('Escalated')">Escalate</button></div>
+</div>`).join('')}`; }
+
+function adminReviews() { return `
+<div class="page-header"><h1>Review Moderation</h1></div>
+${[{name:'Arun Kumar',shop:'Sri Murugan CSC Center',r:5,text:'Excellent service! Got my Aadhaar updated in 10 minutes. Staff very helpful.',flag:false},{name:'Priya S.',shop:'Ravi Digital Services',r:2,text:'Charged ₹50 extra for basic xerox. Very disappointing and unprofessional.',flag:true},{name:'Ravi M.',shop:'Govt Service Point',r:5,text:'Professional staff, quick service, honest pricing. Highly recommended to all citizens.',flag:false},{name:'Kavitha D.',shop:'Kumar Net Café',r:3,text:'Internet speed was slow. Staff was okay. Could be better.',flag:false}].map(rv=>`
+<div class="review-card">
+  <div style="display:flex;gap:10px;margin-bottom:10px">
+    <div class="reviewer-avatar">${rv.name.charAt(0)}</div>
+    <div style="flex:1"><div style="font-weight:600;font-size:13px">${rv.name}</div><div class="review-shop-tag">→ ${rv.shop}</div><div class="stars">${'⭐'.repeat(rv.r)}${'☆'.repeat(5-rv.r)}</div></div>
+    ${rv.flag?'<span class="badge badge-danger">🚩 Flagged</span>':'<span class="badge badge-success">✓ Clean</span>'}
+  </div>
+  <div class="review-text">"${rv.text}"</div>
+  <div style="margin-top:10px;display:flex;gap:6px"><button class="btn btn-secondary btn-sm" onclick="toast('Review approved')">✓ Approve</button><button class="btn btn-danger btn-sm" onclick="toast('Review removed','error')">✕ Remove</button><button class="btn btn-outline btn-sm" onclick="toast('Review flagged')">🚩 Flag</button></div>
+</div>`).join('')}`; }
+
+function adminCategories() { return `
+<div class="page-header"><h1>Service Category Management</h1></div>
+<div class="grid-3 mb-20">
+  ${[['🆔','Aadhaar Centers','821 shops'],['💳','PAN Centers','432 shops'],['🏛️','CSC Centers','654 shops'],['🖨️','Xerox & Print','1,243 shops'],['🌐','Internet Cafés','287 shops'],['🏢','Govt Services','198 shops']].map(([e,n,c])=>`
+  <div class="card"><div class="card-body" style="text-align:center;padding:24px">
+    <div style="font-size:44px;margin-bottom:12px">${e}</div>
+    <div style="font-size:15px;font-weight:700;margin-bottom:4px">${n}</div>
+    <div style="font-size:13px;color:var(--text-sec);margin-bottom:16px">${c}</div>
+    <div style="display:flex;gap:6px;justify-content:center"><button class="btn btn-primary btn-sm" onclick="toast('Editing ${n}')">Edit</button><button class="btn btn-outline btn-sm" onclick="toast('${n} disabled','error')">Disable</button></div>
+  </div></div>`).join('')}
+</div>
+<button class="btn btn-primary" onclick="toast('New category form (demo)')">+ Add New Category</button>`; }
+
+function adminReports() { return `
+<div class="page-header"><h1>Reports & Downloads</h1></div>
+<div class="grid-2">
+  ${[['📊','Monthly Platform Summary','Key metrics for June 2026 including user growth, shop registrations and revenue.','Download PDF'],['🏪','Verified Shop Directory','Complete list of all verified service centers with contact and location details.','Download CSV'],['👥','User Growth Report','Monthly active users, registration trends and district-wise breakdown.','Download Excel'],['🚨','Complaint Resolution Log','All complaints, priorities, responses and resolution times.','Download PDF'],['🤖','AI Verification Report','Document analysis success rates, rejection reasons and fraud attempts.','Download PDF'],['📍','Location Heatmap Data','Geographic distribution of searches and center usage by district.','Download GeoJSON']].map(([e,t,d,btn])=>`
+  <div class="card"><div class="card-body"><div style="font-size:36px;margin-bottom:12px">${e}</div><div style="font-weight:700;font-size:15px;margin-bottom:6px">${t}</div><div style="font-size:13px;color:var(--text-sec);margin-bottom:16px">${d}</div><button class="btn btn-primary btn-sm" onclick="toast('${btn} (demo)')">⬇ ${btn}</button></div></div>`).join('')}
+</div>`; }
+
+function adminSettings() { return `
+<div class="page-header"><h1>Settings & Security</h1></div>
+<div class="grid-2">
+  <div class="card"><div class="card-header"><div class="card-title">Admin Profile</div></div><div class="card-body">
+    <div class="form-group"><label class="label">Full Name</label><input class="input" value="Admin User"></div>
+    <div class="form-group"><label class="label">Email</label><input class="input" value="admin@gramseva.in"></div>
+    <div class="form-group"><label class="label">Mobile</label><input class="input" value="+91 98765 43210"></div>
+    <div class="form-group"><label class="label">Role</label><input class="input" value="Super Administrator" disabled style="background:var(--bg)"></div>
+    <button class="btn btn-primary" onclick="toast('Profile saved')">💾 Save Changes</button>
+  </div></div>
+  <div class="card"><div class="card-header"><div class="card-title">Security Settings</div></div><div class="card-body">
+    ${[['Two-Factor Authentication','OTP on every login',true],['Login Alerts','Email on new device',true],['API Access','External API enabled',false],['Audit Logging','Log all admin actions',true],['Session Timeout','Auto logout after 30 min',true]].map(([t,d,on])=>`
+    <div class="service-row"><div class="service-info"><div style="flex:1"><div style="font-size:13px;font-weight:600">${t}</div><div style="font-size:12px;color:var(--text-sec)">${d}</div></div></div>
+    <label class="toggle"><input type="checkbox" ${on?'checked':''}><span class="toggle-slider"></span></label></div>`).join('')}
+  </div></div>
+</div>`; }
+
+/* ===================== SHOP PAGES ===================== */
+function showShopPage(pgId, navEl) {
+  document.querySelectorAll('#section-shop-dashboard .sidebar-nav .nav-item').forEach(n => n.classList.remove('active'));
+  if (navEl) navEl.classList.add('active');
+  renderShopPage(pgId);
+}
+function renderShopPage(pg) {
+  const titles = {'spg-dashboard':'Shop Dashboard','spg-registration':'Registration','spg-profile':'Shop Profile','spg-services':'Services Management','spg-pricing':'Pricing Management','spg-hours':'Business Hours','spg-location':'Location Management','spg-reviews':'Customer Reviews','spg-docs':'Documents'};
+  const el = document.getElementById('shop-page-title'); if (el) el.textContent = titles[pg] || pg;
+  const content = document.getElementById('shop-content'); if (!content) return;
+  content.classList.add('fade-in');
+  const renders = {'spg-dashboard':shopDashboard,'spg-registration':shopRegistration,'spg-profile':shopProfile,'spg-services':shopServices,'spg-pricing':shopPricing,'spg-hours':shopHours,'spg-location':shopLocation,'spg-reviews':shopReviews,'spg-docs':shopDocs};
+  content.innerHTML = (renders[pg] || (() => '<p>Coming soon</p>'))();
+}
+
+function shopDashboard() { return `
+<div style="background:linear-gradient(135deg,#431407,#9a3412,#ea580c);border-radius:var(--r-xl);padding:24px;color:#fff;margin-bottom:24px">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div><div style="font-size:13px;opacity:.8;margin-bottom:4px">Verification Status</div><div style="font-size:20px;font-weight:800">✅ Approved & Live</div><div style="font-size:12px;opacity:.75;margin-top:4px">Your shop is visible to citizens in real-time</div></div>
+    <div style="text-align:right"><div style="font-size:11px;opacity:.7">Profile Completion</div><div style="font-size:28px;font-weight:800">78%</div></div>
+  </div>
+  <div style="background:rgba(255,255,255,.2);border-radius:var(--r-full);height:8px;margin-top:16px"><div style="background:#fff;height:100%;border-radius:var(--r-full);width:78%"></div></div>
+  <div style="font-size:11px;opacity:.7;margin-top:6px">Add shop photos & complete business hours to reach 100%</div>
+</div>
+<div class="grid-4 mb-24">
+  <div class="stat-card blue"><div class="stat-icon" style="background:#eff6ff">👁️</div><div class="stat-label">Profile Views</div><div class="stat-value">342</div><div class="stat-delta delta-up">↑ 28 today</div></div>
+  <div class="stat-card orange"><div class="stat-icon" style="background:#fff7ed">📞</div><div class="stat-label">Contact Clicks</div><div class="stat-value">47</div><div class="stat-delta delta-up">↑ 6 today</div></div>
+  <div class="stat-card green"><div class="stat-icon" style="background:#ecfdf5">🗺️</div><div class="stat-label">Navigation Requests</div><div class="stat-value">89</div><div class="stat-delta delta-up">↑ 12 today</div></div>
+  <div class="stat-card purple"><div class="stat-icon" style="background:#f5f3ff">⭐</div><div class="stat-label">Avg Rating</div><div class="stat-value">4.8</div><div class="stat-delta delta-up">3 new reviews</div></div>
+</div>
+<div class="grid-2">
+  <div class="card"><div class="card-header"><div class="card-title">📊 Weekly Traffic</div></div><div class="card-body">
+    ${[['Mon',42],['Tue',58],['Wed',49],['Thu',72],['Fri',61],['Sat',38],['Sun',24]].map(([d,v])=>`<div class="bar-row"><div class="bar-label">${d}</div><div class="bar-track"><div class="bar-fill" style="width:${v/72*100}%;background:linear-gradient(90deg,#ea580c,#f97316)"></div></div><div class="bar-val">${v}</div></div>`).join('')}
+  </div></div>
+  <div class="card"><div class="card-header"><div class="card-title">🔔 Recent Notifications</div></div><div class="card-body" style="padding:12px 20px">
+    ${[['🟢','New citizen navigated to your shop','2 min ago'],['⭐','Arun Kumar gave you 5 stars','1h ago'],['🟡','Please update your business hours','3h ago'],['🔴','Complaint received – please respond','6h ago'],['✅','Profile verified by admin','1d ago']].map(([d,t,tm])=>`
+    <div class="notif-item"><div class="notif-dot" style="background:${d==='🟢'?'var(--success)':d==='🔴'?'var(--danger)':d==='✅'?'var(--primary)':'var(--warning)'}"></div><div><div class="notif-text">${t}</div><div class="notif-time">${tm}</div></div></div>`).join('')}
+  </div></div>
+</div>`; }
+
+function shopRegistration() { return `
+<div class="page-header"><h1>Shop Registration</h1><p>Complete all 5 steps to register your service center</p></div>
+<div class="step-wizard mb-24">
+  <div class="step done"><div class="step-circle">✓</div><div class="step-label">Business Details</div></div>
+  <div class="step-line done"></div>
+  <div class="step done"><div class="step-circle">✓</div><div class="step-label">Owner Details</div></div>
+  <div class="step-line done"></div>
+  <div class="step active"><div class="step-circle">3</div><div class="step-label">Documents</div></div>
+  <div class="step-line"></div>
+  <div class="step"><div class="step-circle">4</div><div class="step-label">Location</div></div>
+  <div class="step-line"></div>
+  <div class="step"><div class="step-circle">5</div><div class="step-label">Review</div></div>
+</div>
+<div class="card"><div class="card-header"><div class="card-title">Step 3: Upload Documents</div></div><div class="card-body">
+  <div class="grid-2">
+    ${[['Aadhaar Card','Owner identity proof – clear scan required','uploaded'],['Shop Photo','Front view of your shop – well lit','pending'],['Business Proof','GST certificate / Trade license','uploaded'],['CSC Certificate','CSC authorization letter (if applicable)','pending']].map(([t,d,st])=>`
+    <div><div class="form-group"><label class="label">${t}</label>
+    ${st==='uploaded'?`<div class="uploaded-doc"><span style="font-size:20px">✅</span><div><div style="font-size:13px;font-weight:600">Uploaded successfully</div><div style="font-size:11px;color:var(--text-sec)">${d}</div></div></div>`:`<div class="upload-zone" onclick="toast('File picker opened (demo)')"><div class="upload-icon">📤</div><div class="upload-title">Click to upload</div><div class="upload-sub">${d}</div><div class="upload-sub mt-8">JPG, PNG, PDF • Max 5MB</div></div>`}
+    </div></div>`).join('')}
+  </div>
+  <div style="display:flex;gap:10px;margin-top:20px"><button class="btn btn-outline" onclick="toast('Returned to previous step')">← Previous</button><button class="btn btn-primary" onclick="toast('Step saved — continue to Location')">Next: Location →</button></div>
+</div></div>`; }
+
+function shopProfile() { return `
+<div class="page-header"><h1>Shop Profile</h1></div>
+<div class="grid-2">
+  <div class="card"><div class="card-header"><div class="card-title">Basic Information</div></div><div class="card-body">
+    <div class="form-group"><label class="label">Shop Name</label><input class="input" value="Sri Murugan CSC Center"></div>
+    <div class="form-group"><label class="label">Owner Name</label><input class="input" value="Murugan Krishnan"></div>
+    <div class="form-group"><label class="label">Mobile</label><input class="input" value="+91 9876543210"></div>
+    <div class="form-group"><label class="label">Email</label><input class="input" value="murugan.csc@gmail.com"></div>
+    <div class="form-group"><label class="label">Category</label>
+      <select class="input"><option>CSC Center</option><option>Aadhaar Center</option><option>PAN Center</option><option>Xerox & Print</option><option>Internet Café</option><option>Government Services</option></select>
+    </div>
+    <div class="form-group"><label class="label">Address</label><textarea class="input" rows="2" style="resize:vertical">12, Anna Nagar Main Road, Villupuram – 605601, Tamil Nadu</textarea></div>
+    <div class="form-group"><label class="label">Business Description</label><textarea class="input" rows="3" style="resize:vertical">Authorized CSC center providing Aadhaar update, PAN card application, and government digital services to citizens since 2018.</textarea></div>
+    <button class="btn btn-primary" onclick="toast('Profile saved successfully')">💾 Save Profile</button>
+  </div></div>
+  <div>
+    <div class="card mb-16"><div class="card-header"><div class="card-title">Shop Photos</div><button class="btn btn-primary btn-sm" onclick="toast('Photo upload (demo)')">+ Upload</button></div><div class="card-body">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+        ${['🏪','🖥️','👥','📄','🖨️'].map(e=>`<div style="height:72px;background:linear-gradient(135deg,var(--primary-light),var(--secondary-light));border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid var(--border)">${e}</div>`).join('')}
+        <div class="upload-zone" style="height:72px;padding:8px" onclick="toast('Photo upload (demo)')"><span style="font-size:20px">+</span></div>
+      </div>
+    </div></div>
+    <div class="card"><div class="card-header"><div class="card-title">Services Offered</div></div><div class="card-body">
+      <div class="chip-group">${['Aadhaar Update','PAN Card Apply','CSC Services','Xerox','Printing','Internet','Certificates','Passport Photo'].map((s,i)=>`<div class="chip ${i<5?'selected':''}" onclick="this.classList.toggle('selected')">${s}</div>`).join('')}</div>
+    </div></div>
+  </div>
+</div>`; }
+
+function shopServices() { return `
+<div class="page-header"><h1>Services Management</h1></div>
+<div class="card"><div class="card-header"><div class="card-title">Services Offered at Your Center</div><button class="btn btn-primary btn-sm" onclick="toast('Add service form (demo)')">+ Add Service</button></div><div class="card-body">
+  ${[['🆔','Aadhaar Services','New enrolment, update, correction, biometric',true],['💳','PAN Card Services','New PAN, correction, reprint, e-PAN',true],['🏛️','CSC / Government Digital','Digital India services via CSC portal',true],['🖨️','Xerox & Printing','B&W, color, scanning, lamination',false],['🌐','Internet Browsing','High-speed internet, email, form filling',false],['📜','Government Certificates','Income, caste, residence, birth certificates',true],['📸','Passport Size Photos','Instant digital passport photos',true],['🏦','Banking Correspondent','Deposits, withdrawals, account opening',false]].map(([e,n,d,on])=>`
+  <div class="service-row">
+    <div class="service-info"><div class="service-emoji">${e}</div><div><div style="font-size:13px;font-weight:600">${n}</div><div style="font-size:12px;color:var(--text-sec)">${d}</div></div></div>
+    <label class="toggle"><input type="checkbox" ${on?'checked':''}><span class="toggle-slider"></span></label>
+  </div>`).join('')}
+  <button class="btn btn-primary" style="margin-top:16px" onclick="toast('Services updated')">💾 Save Services</button>
+</div></div>`; }
+
+function shopPricing() { return `
+<div class="page-header"><h1>Pricing Management</h1></div>
+<div class="card"><div class="card-header"><div class="card-title">Service Charges</div><button class="btn btn-primary btn-sm" onclick="toast('Add service price (demo)')">+ Add Service</button></div><div class="card-body">
+  ${[['🆔','Aadhaar New Enrolment','₹0 (Free – Govt mandated)'],['🆔','Aadhaar Update / Correction','₹50'],['💳','PAN Card Application','₹107 (NSDL fees)'],['💳','PAN Correction / Reprint','₹110'],['🖨️','Xerox – B&W per page','₹1'],['🖨️','Xerox – Color per page','₹5'],['📸','Passport Size Photo (4 pcs)','₹30'],['📜','Income Certificate','₹15'],['📜','Caste Certificate','₹20'],['🌐','Internet Browsing (per hour)','₹20'],['📤','Lamination','₹10 per page']].map(([e,s,p])=>`
+  <div class="pricing-row"><div class="pricing-service"><span style="font-size:16px">${e}</span> ${s}</div><div style="display:flex;align-items:center;gap:6px"><div class="pricing-price">${p}</div><button class="pricing-edit" onclick="toast('Editing price for ${s}')">✏️ Edit</button></div></div>`).join('')}
+</div></div>`; }
+
+function shopHours() { return `
+<div class="page-header"><h1>Business Hours</h1></div>
+<div class="card"><div class="card-header"><div class="card-title">Weekly Schedule</div></div><div class="card-body">
+  ${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map((day,i)=>`
+  <div style="display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--border);flex-wrap:wrap${i===6?';border:none':''}">
+    <div style="width:100px;font-size:13px;font-weight:600">${day}</div>
+    <label class="toggle"><input type="checkbox" ${i<6?'checked':''}><span class="toggle-slider"></span></label>
+    <input type="time" class="input" value="${i<6?'09:00':''}" style="width:110px">
+    <span style="font-size:12px;color:var(--text-sec)">to</span>
+    <input type="time" class="input" value="${i<6?'19:00':''}" style="width:110px">
+    ${i===6?'<span style="font-size:12px;color:var(--text-sec)">Closed</span>':''}
+  </div>`).join('')}
+  <button class="btn btn-primary" style="margin-top:20px" onclick="toast('Business hours saved')">💾 Save Hours</button>
+</div></div>`; }
+
+function shopLocation() { return `
+<div class="page-header"><h1>Location Management</h1></div>
+<div class="grid-2">
+  <div class="card"><div class="card-header"><div class="card-title">📍 Your Shop on Map</div><button class="btn btn-primary btn-sm" onclick="useGPS()">📡 Use GPS</button></div><div class="card-body">
+    <div class="map-container" style="height:260px;margin-bottom:16px">
+      <div class="map-bg"></div>
+      <div class="map-road-h" style="top:35%"></div><div class="map-road-h" style="top:65%"></div>
+      <div class="map-road-v" style="left:40%"></div><div class="map-road-v" style="left:70%"></div>
+      <div class="map-pin pin-verified" style="top:50%;left:50%"><div class="pin-bubble" style="color:var(--success)">🏪 Your Shop</div></div>
+      <div class="map-controls"><button class="map-ctrl-btn">+</button><button class="map-ctrl-btn">−</button><button class="map-ctrl-btn" onclick="useGPS()">📍</button></div>
+    </div>
+    <div class="form-group"><label class="label">Latitude</label><input class="input" id="shop-lat" value="${userLat.toFixed(6)}"></div>
+    <div class="form-group"><label class="label">Longitude</label><input class="input" id="shop-lng" value="${userLng.toFixed(6)}"></div>
+    <div class="form-group"><label class="label">Landmark</label><input class="input" value="Near Villupuram Bus Stand, Opposite SBI Bank"></div>
+    <button class="btn btn-primary" onclick="toast('Location saved')">💾 Save Location</button>
+  </div></div>
+  <div class="card"><div class="card-header"><div class="card-title">Address Details</div></div><div class="card-body">
+    <div class="form-group"><label class="label">Street Address</label><textarea class="input" rows="2">12, Anna Nagar Main Road</textarea></div>
+    <div class="form-group"><label class="label">City / Town</label><input class="input" value="Villupuram"></div>
+    <div class="form-group"><label class="label">District</label><select class="input"><option>Villupuram</option><option>Puducherry</option><option>Cuddalore</option><option>Chennai</option></select></div>
+    <div class="form-group"><label class="label">State</label><input class="input" value="Tamil Nadu"></div>
+    <div class="form-group"><label class="label">PIN Code</label><input class="input" value="605601"></div>
+    <button class="btn btn-primary" onclick="toast('Address saved')">💾 Save Address</button>
+  </div></div>
+</div>`; }
+
+function shopReviews() { return `
+<div class="page-header"><h1>Customer Reviews</h1></div>
+<div class="grid-2 mb-20">
+  <div class="card"><div class="card-body" style="text-align:center;padding:30px">
+    <div style="font-size:56px;font-weight:800;color:var(--warning)">4.8</div>
+    <div class="stars" style="justify-content:center;font-size:22px;margin:8px 0">⭐⭐⭐⭐⭐</div>
+    <div style="font-size:13px;color:var(--text-sec)">Based on 87 reviews</div>
+  </div></div>
+  <div class="card"><div class="card-body">
+    ${[[5,68],[4,12],[3,5],[2,1],[1,1]].map(([r,n])=>`<div class="bar-row"><div class="bar-label">${r} ⭐</div><div class="bar-track"><div class="bar-fill" style="width:${n/68*100}%;background:var(--warning)"></div></div><div class="bar-val">${n}</div></div>`).join('')}
+  </div></div>
+</div>
+${[{name:'Arun Kumar',r:5,text:'Best CSC center in Villupuram! Quick service, honest pricing. Got my Aadhaar updated in minutes.',date:'Today'},
+   {name:'Priya Meena',r:4,text:'Good service, minor wait time during lunch hours.',date:'Yesterday'},
+   {name:'Suresh Patel',r:5,text:'Very professional, helpful staff. Returned twice for different services.',date:'2 days ago'},
+   {name:'Kavitha D.',r:3,text:'Service was ok but could be faster during peak hours.',date:'Last week'}].map(rv=>`
+<div class="review-card">
+  <div class="review-header">
+    <div style="display:flex;gap:10px;align-items:start"><div class="reviewer-avatar">${rv.name.charAt(0)}</div><div><div style="font-weight:600;font-size:13px">${rv.name}</div><div class="stars" style="font-size:13px">${'⭐'.repeat(rv.r)}</div></div></div>
+    <span style="font-size:12px;color:var(--text-sec)">${rv.date}</span>
+  </div>
+  <div class="review-text mt-8">"${rv.text}"</div>
+  <button class="btn btn-ghost btn-sm" style="margin-top:8px;padding:4px 0" onclick="toast('Reply sent to ${rv.name}')">💬 Reply to Review</button>
+</div>`).join('')}`; }
+
+function shopDocs() { return `
+<div class="page-header"><h1>Documents</h1></div>
+<div class="grid-2">
+  ${[['📄','Aadhaar Card','Owner identity proof','Uploaded ✓','success'],['🏪','Shop Photo','Exterior & interior photos','Uploaded ✓','success'],['📋','Business Proof','GST / Trade License','Uploaded ✓','success'],['🏛️','CSC Certificate','CSC authorization letter','Missing – Required','danger']].map(([e,t,d,s,st])=>`
+  <div class="card"><div class="card-body">
+    <div style="font-size:36px;margin-bottom:10px">${e}</div>
+    <div style="font-weight:700;font-size:15px;margin-bottom:4px">${t}</div>
+    <div style="font-size:12px;color:var(--text-sec);margin-bottom:12px">${d}</div>
+    <span class="badge badge-${st}">${s}</span>
+    <div class="upload-zone" style="margin-top:14px" onclick="toast('Document upload (demo)')"><div class="upload-icon">📤</div><div class="upload-title">${s.includes('Uploaded')?'Re-upload Document':'Upload Document'}</div><div class="upload-sub">JPG, PNG, PDF · Max 5MB</div></div>
+  </div></div>`).join('')}
+</div>`; }
+
+function useGPS() {
+  if (navigator.geolocation) {
+    toast('Fetching your live GPS coordinates...');
+    navigator.geolocation.getCurrentPosition(p => {
+      const lat = document.getElementById('shop-lat'), lng = document.getElementById('shop-lng');
+      if (lat) lat.value = p.coords.latitude.toFixed(6);
+      if (lng) lng.value = p.coords.longitude.toFixed(6);
+      toast('Live location captured');
+    }, () => toast('Could not access location — check browser permissions', 'error'));
+  } else {
+    toast('Geolocation not supported in this browser', 'error');
+  }
+}
+
+/* ===================== USER PAGES ===================== */
+function showUserPage(pgId, navEl) {
+  document.querySelectorAll('#section-user-dashboard .sidebar-nav .nav-item').forEach(n => n.classList.remove('active'));
+  if (navEl) navEl.classList.add('active');
+  renderUserPage(pgId);
+}
+function setActiveUserNavByLabel(label) {
+  const items = document.querySelectorAll('#section-user-dashboard .sidebar-nav .nav-item');
+  items.forEach(n => n.classList.remove('active'));
+  items.forEach(n => { if (n.textContent.trim() === label) n.classList.add('active'); });
+}
+function renderUserPage(pg) {
+  const titles = {'upg-home':'Home','upg-map':'Map View','upg-nearby':'Nearby Centers','upg-aadhaar':'Aadhaar Centers','upg-pan':'PAN Centers','upg-csc':'CSC Centers','upg-xerox':'Xerox & Printing','upg-internet':'Internet Cafés','upg-govt':'Government Services','upg-favorites':'My Favorites','upg-my-reviews':'My Reviews','upg-complaints-user':'My Complaints','upg-shop-detail':'Shop Details'};
+  const el = document.getElementById('user-page-title'); if (el) el.textContent = titles[pg] || pg;
+  const content = document.getElementById('user-content'); if (!content) return;
+  content.classList.add('fade-in');
+  const renders = {'upg-home':userHome,'upg-map':userMap,'upg-nearby':userNearby,'upg-aadhaar':()=>userCategory('Aadhaar Centers','🆔',SHOPS.filter(s=>s.services.some(sv=>sv.toLowerCase().includes('aadhaar')))),'upg-pan':()=>userCategory('PAN Centers','💳',SHOPS.filter(s=>s.services.some(sv=>sv.toLowerCase().includes('pan')))),'upg-csc':()=>userCategory('CSC Centers','🏛️',SHOPS.filter(s=>s.cat==='CSC Center')),'upg-xerox':()=>userCategory('Xerox & Printing','🖨️',SHOPS.filter(s=>s.cat==='Xerox & Printing')),'upg-internet':()=>userCategory('Internet Cafés','🌐',SHOPS.filter(s=>s.cat==='Internet & Browsing')),'upg-govt':()=>userCategory('Government Services','🏢',SHOPS.filter(s=>s.cat==='Government Services')),'upg-favorites':userFavorites,'upg-my-reviews':userMyReviews,'upg-complaints-user':userComplaints,'upg-shop-detail':userShopDetail};
+  content.innerHTML = (renders[pg] || (() => '<p>Coming soon</p>'))();
+}
+function viewShop(id, label) {
+  window._viewShop = id;
+  setActiveUserNavByLabel(label || 'Nearby Centers');
+  renderUserPage('upg-shop-detail');
+  const el = document.getElementById('user-page-title'); if (el) el.textContent = 'Shop Details';
+}
+
+function userHome() { return `
+<div class="location-bar"><span class="loc-icon">📍</span><strong class="loc-name">${locationName}</strong><span style="margin-left:8px;color:var(--text-sec)">• 6 centers found within 3 km</span><div class="live-badge" style="margin-left:auto"><div class="live-dot"></div>Live</div></div>
+<div class="search-bar mb-20"><span style="font-size:18px">🔍</span><input placeholder="Search Aadhaar, PAN, CSC, Xerox centers..."></div>
+<div class="section-header"><div class="section-label">Quick Service Categories</div></div>
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:28px">
+  ${[['🆔','Aadhaar','upg-aadhaar','Aadhaar Centers'],['💳','PAN Card','upg-pan','PAN Centers'],['🏛️','CSC','upg-csc','CSC Centers'],['🖨️','Xerox','upg-xerox','Xerox & Print'],['🌐','Internet','upg-internet','Internet Cafés'],['🏢','Govt','upg-govt','Govt Services']].map(([e,n,pg,label])=>`
+  <div class="quick-cat" style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer" onclick="setActiveUserNavByLabel('${label}');renderUserPage('${pg}');document.getElementById('user-page-title').textContent='${n}'">
+    <div class="cat-icon-wrap" style="width:54px;height:54px;border-radius:var(--r-lg);background:var(--white);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:var(--shadow-sm);border:1px solid var(--border)">${e}</div>
+    <div class="cat-label" style="font-size:11px;font-weight:500;text-align:center">${n}</div>
+  </div>`).join('')}
+</div>
+<div class="section-header"><div class="section-label">⭐ Featured Verified Centers</div><button class="btn btn-ghost btn-sm" onclick="setActiveUserNavByLabel('Nearby Centers');renderUserPage('upg-nearby');document.getElementById('user-page-title').textContent='Nearby Centers'">View All →</button></div>
+<div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
+  ${SHOPS.filter(s=>s.verified).slice(0,4).map(s=>`
+  <div class="shop-card" onclick="viewShop(${s.id})">
+    <div class="shop-img">${s.emoji}</div>
+    <div class="shop-info">
+      <div class="shop-name">${s.name} <span class="verified-badge">✓ Verified</span></div>
+      <div class="shop-category">${s.cat}</div>
+      <div class="shop-meta">
+        <span style="color:var(--primary)">📍 ${s.dist}</span>
+        <span style="color:var(--warning)">★ ${s.rating}</span>
+        <span class="${s.open?'badge-success':'badge-danger'} badge"><div class="dot"></div>${s.open?'Open':'Closed'}</span>
+        <span class="shop-charge">From ${s.price}</span>
+        <span style="color:var(--text-sec)">🕐 ${s.hours}</span>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-sm" style="align-self:center" onclick="event.stopPropagation();viewShop(${s.id})">📍 Go</button>
+  </div>`).join('')}
+</div>
+<div style="background:linear-gradient(135deg,var(--primary-light),var(--secondary-light));border-radius:var(--r-xl);padding:24px;display:flex;align-items:center;gap:16px;border:1px solid var(--border);flex-wrap:wrap">
+  <div style="font-size:44px">🗺️</div>
+  <div style="flex:1;min-width:200px"><div style="font-weight:700;font-size:16px;margin-bottom:4px">View All Centers on Map</div><div style="font-size:13px;color:var(--text-sec)">Interactive map with real-time pins and navigation</div></div>
+  <button class="btn btn-primary" onclick="setActiveUserNavByLabel('Map View');renderUserPage('upg-map');document.getElementById('user-page-title').textContent='Map View'">Open Map →</button>
+</div>`; }
+
+function userMap() { return `
+<div class="page-header"><h1>🗺️ Map View</h1><p>Interactive map showing all verified service centers near you</p></div>
+<div class="location-bar"><span class="loc-icon">📍</span><strong class="loc-name">${locationName}</strong><div class="live-badge" style="margin-left:auto"><div class="live-dot"></div>Live</div></div>
+<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+  ${['All Centers','🆔 Aadhaar','💳 PAN','🏛️ CSC','🖨️ Xerox','🌐 Internet','🏢 Govt'].map((l,i)=>`<button class="btn ${i===0?'btn-primary':'btn-outline'} btn-sm" onclick="toast('Filtered: ${l}')">${l}</button>`).join('')}
+</div>
+<div class="map-container" style="height:460px;margin-bottom:20px">
+  <div class="map-bg"></div>
+  <div class="map-road-h" style="top:25%"></div><div class="map-road-h" style="top:55%"></div><div class="map-road-h" style="top:78%"></div>
+  <div class="map-road-v" style="left:30%"></div><div class="map-road-v" style="left:58%"></div><div class="map-road-v" style="left:80%"></div>
+  <div class="map-pin pin-user" style="top:48%;left:46%"><div class="pin-bubble" style="color:var(--primary)">📍 You</div></div>
+  <div class="map-pin pin-verified" style="top:30%;left:60%" onclick="viewShop(1)"><div class="pin-bubble" style="color:var(--success)">🏛️ Sri Murugan CSC</div></div>
+  <div class="map-pin pin-verified" style="top:62%;left:32%" onclick="viewShop(2)"><div class="pin-bubble" style="color:var(--success)">🖨️ Ravi Digital</div></div>
+  <div class="map-pin pin-verified" style="top:72%;left:70%" onclick="viewShop(3)"><div class="pin-bubble" style="color:var(--success)">🆔 Priya Aadhaar</div></div>
+  <div class="map-pin pin-unverified" style="top:22%;left:28%" onclick="viewShop(4)"><div class="pin-bubble" style="color:var(--warning)">🌐 Kumar Net</div></div>
+  <div class="map-pin pin-verified" style="top:82%;left:52%" onclick="viewShop(5)"><div class="pin-bubble" style="color:var(--success)">🏢 Govt Point</div></div>
+  <div class="map-pin pin-verified" style="top:40%;left:82%" onclick="viewShop(6)"><div class="pin-bubble" style="color:var(--success)">💳 Raja PAN</div></div>
+  <div class="map-legend">
+    <div style="font-weight:700;font-size:11px;margin-bottom:6px">Map Legend</div>
+    <div class="map-legend-item"><div class="map-legend-dot" style="background:var(--primary)"></div>You</div>
+    <div class="map-legend-item"><div class="map-legend-dot" style="background:var(--success)"></div>Verified Center</div>
+    <div class="map-legend-item"><div class="map-legend-dot" style="background:var(--warning)"></div>Unverified</div>
+  </div>
+  <div class="map-controls"><button class="map-ctrl-btn">+</button><button class="map-ctrl-btn">−</button><button class="map-ctrl-btn" onclick="detectLocation()">📍</button><button class="map-ctrl-btn">🔍</button></div>
+</div>
+<div class="section-header"><div class="section-label">Centers on Map (${SHOPS.length} found)</div></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+  ${SHOPS.map(s=>`
+  <div class="shop-card" onclick="viewShop(${s.id})">
+    <div class="shop-img">${s.emoji}</div>
+    <div class="shop-info">
+      <div class="shop-name">${s.name} ${s.verified?'<span class="verified-badge">✓ Verified</span>':''}</div>
+      <div class="shop-category">${s.cat}</div>
+      <div class="shop-meta"><span style="color:var(--primary)">📍 ${s.dist}</span><span style="color:var(--warning)">★ ${s.rating}</span><span class="${s.open?'badge-success':'badge-danger'} badge"><div class="dot"></div>${s.open?'Open Now':'Closed'}</span></div>
+    </div>
+    <button class="btn btn-secondary btn-sm" style="align-self:center;white-space:nowrap" onclick="event.stopPropagation();toast('Navigation started to ${s.name}')">🗺️ Navigate</button>
+  </div>`).join('')}
+</div>`; }
+
+function userNearby() { return `
+<div class="page-header"><h1>Nearby Centers</h1><p>Verified service centers sorted by distance</p></div>
+<div class="location-bar"><span class="loc-icon">📍</span><strong class="loc-name">${locationName}</strong></div>
+<div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+  <input class="input" placeholder="🔍 Search centers..." style="flex:1;min-width:180px">
+  <select class="input" style="width:160px"><option>All Categories</option><option>Aadhaar</option><option>PAN</option><option>CSC</option><option>Xerox</option><option>Internet</option><option>Govt</option></select>
+  <select class="input" style="width:150px"><option>Sort: Distance</option><option>Sort: Rating</option><option>Sort: Open Now</option><option>Sort: Verified</option></select>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+  ${SHOPS.map((s,i)=>`
+  <div class="shop-card" onclick="viewShop(${s.id})">
+    <div style="width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;align-self:center">${i+1}</div>
+    <div class="shop-img">${s.emoji}</div>
+    <div class="shop-info">
+      <div class="shop-name">${s.name} ${s.verified?'<span class="verified-badge">✓ Verified</span>':''}</div>
+      <div class="shop-category">${s.cat} · ${s.services.slice(0,2).join(', ')}</div>
+      <div class="shop-meta">
+        <span style="color:var(--primary)">📍 ${s.dist}</span>
+        <span style="color:var(--warning)">★ ${s.rating}</span>
+        <span class="${s.open?'badge-success':'badge-danger'} badge"><div class="dot"></div>${s.open?'Open':'Closed'}</span>
+        <span style="color:var(--text-sec)">🕐 ${s.hours}</span>
+        <span class="shop-charge">From ${s.price}</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-self:center">
+      <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();viewShop(${s.id})">View Details</button>
+      <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();toast('Navigation started to ${s.name}')">🗺️ Navigate</button>
+    </div>
+  </div>`).join('')}
+</div>`; }
+
+function userCategory(title, emoji, shops) { return `
+<div class="page-header"><h1>${emoji} ${title}</h1><p>${shops.length} centers found near <span class="loc-name">${locationName}</span></p></div>
+<div class="location-bar"><span class="loc-icon">📍</span><strong class="loc-name">${locationName}</strong></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+  ${shops.length ? shops.map(s=>`
+  <div class="shop-card" onclick="viewShop(${s.id})">
+    <div class="shop-img">${s.emoji}</div>
+    <div class="shop-info">
+      <div class="shop-name">${s.name} ${s.verified?'<span class="verified-badge">✓ Verified</span>':''}</div>
+      <div class="shop-category">${s.services.join(' · ')}</div>
+      <div class="shop-meta"><span style="color:var(--primary)">📍 ${s.dist}</span><span style="color:var(--warning)">★ ${s.rating}</span><span class="${s.open?'badge-success':'badge-danger'} badge"><div class="dot"></div>${s.open?'Open':'Closed'}</span><span class="shop-charge">From ${s.price}</span></div>
+    </div>
+    <button class="btn btn-primary btn-sm" style="align-self:center" onclick="event.stopPropagation();viewShop(${s.id})">Details →</button>
+  </div>`).join('') : '<div style="text-align:center;padding:60px;color:var(--text-sec)"><div style="font-size:48px;margin-bottom:12px">🔍</div><div style="font-size:15px;font-weight:600">No centers found nearby</div><div style="font-size:13px;margin-top:4px">Try expanding your search radius</div></div>'}
+</div>`; }
+
+function userShopDetail() {
+  const id = window._viewShop || 1;
+  const s = SHOPS.find(x => x.id === id) || SHOPS[0];
+  return `
+<div class="page-header"><div class="breadcrumb" style="cursor:pointer" onclick="setActiveUserNavByLabel('Nearby Centers');renderUserPage('upg-nearby');document.getElementById('user-page-title').textContent='Nearby Centers'">← Nearby Centers</div></div>
+<div class="grid-2">
+  <div>
+    <div class="shop-gallery-grid mb-20">
+      ${[s.emoji,'🏢','👥','💻','📄','📷'].map(e=>`<div class="gallery-thumb">${e}</div>`).join('')}
+    </div>
+    <div class="card mb-16">
+      <div class="card-body">
+        <div style="display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+          <div>
+            <div style="font-size:20px;font-weight:800;margin-bottom:4px">${s.name}</div>
+            <div style="font-size:14px;color:var(--text-sec)">${s.cat}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:end;gap:6px">
+            ${s.verified?'<span class="badge badge-success">✅ Verified</span>':'<span class="badge badge-warning">⚠ Pending</span>'}
+            <span class="badge badge-${s.open?'success':'danger'}"><div class="dot"></div>${s.open?'Open Now':'Closed'}</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;font-size:13px;flex-wrap:wrap;margin-bottom:16px">
+          <span style="color:var(--warning);font-weight:700">★ ${s.rating}</span>
+          <span style="color:var(--primary)">📍 ${s.dist} away</span>
+          <span style="color:var(--text-sec)">🕐 ${s.hours}</span>
+        </div>
+        <div style="margin-bottom:16px"><div style="font-size:12px;font-weight:600;color:var(--text-sec);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Services</div>
+          <div>${s.services.map(sv=>`<span style="display:inline-block;background:var(--primary-light);color:var(--primary);font-size:12px;font-weight:600;padding:4px 12px;border-radius:var(--r-full);margin:3px">${sv}</span>`).join('')}</div>
+        </div>
+        <div style="font-size:13px;color:var(--text-sec);line-height:1.7;margin-bottom:16px">${s.desc}</div>
+        <button class="btn btn-secondary w-full btn-lg" style="background:linear-gradient(135deg,var(--primary),var(--secondary));border:none" onclick="toast('Navigation started to ${s.name}')">🗺️ Navigate to ${s.name}</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">📞 Contact & Details</div></div>
+      <div class="card-body" style="padding:8px 20px">
+        ${[['📞','Phone',s.phone],['📍','Address',s.address],['🕐','Working Hours',s.hours],['💰','Charges','From '+s.price],['🏷️','Category',s.cat]].map(([icon,label,val])=>`<div class="info-row"><div class="info-icon">${icon}</div><div><div style="font-size:11px;color:var(--text-sec);font-weight:600">${label}</div><div style="font-size:13px">${val}</div></div></div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="card mb-16"><div class="card-header"><div class="card-title">🗺️ Location</div></div><div class="card-body" style="padding:0">
+      <div class="map-container" style="height:200px;border-radius:0">
+        <div class="map-bg"></div>
+        <div class="map-road-h" style="top:40%"></div><div class="map-road-v" style="left:50%"></div>
+        <div class="map-pin pin-verified" style="top:45%;left:52%"><div class="pin-bubble" style="color:var(--success)">${s.emoji} ${s.name.split(' ')[0]}</div></div>
+        <div class="map-pin pin-user" style="top:60%;left:38%"><div class="pin-bubble" style="color:var(--primary)">📍 You</div></div>
+      </div>
+    </div></div>
+    <div class="card mb-16"><div class="card-header"><div class="card-title">⭐ Reviews (87)</div><button class="btn btn-primary btn-sm" onclick="toast('Review form opened (demo)')">+ Write Review</button></div><div class="card-body">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:14px;background:var(--bg);border-radius:var(--r-md)">
+        <div style="font-size:36px;font-weight:800;color:var(--warning)">${s.rating}</div>
+        <div><div class="stars" style="font-size:18px">${'⭐'.repeat(Math.floor(s.rating))}</div><div style="font-size:12px;color:var(--text-sec);margin-top:2px">Based on 87 reviews</div></div>
+      </div>
+      ${[{n:'Arun Kumar',r:5,t:'Excellent service! Very professional staff.',d:'Today'},{n:'Priya S.',r:4,t:'Good service, reasonable pricing.',d:'Yesterday'},{n:'Ravi M.',r:5,t:'Got my Aadhaar done in 10 minutes!',d:'2 days ago'}].map(rv=>`
+      <div class="review-card"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><div style="font-weight:600;font-size:13px">${rv.n} <span style="font-size:11px;color:var(--text-sec)">${rv.d}</span></div><div class="stars" style="font-size:12px">${'⭐'.repeat(rv.r)}</div></div><div class="review-text">"${rv.t}"</div></div>`).join('')}
+    </div></div>
+    <div class="card"><div class="card-header"><div class="card-title">📣 Submit Complaint</div></div><div class="card-body">
+      <div class="form-group"><label class="label">Issue Type</label><select class="input"><option>Overcharging</option><option>Poor Service</option><option>Shop Closed</option><option>Rude Behavior</option><option>Other</option></select></div>
+      <div class="form-group"><label class="label">Description</label><textarea class="input" rows="3" placeholder="Describe the issue..."></textarea></div>
+      <button class="btn btn-danger btn-sm" onclick="toast('Complaint submitted')">Submit Complaint</button>
+    </div></div>
+  </div>
+</div>`; }
+
+function userFavorites() { return `
+<div class="page-header"><h1>❤️ My Favorites</h1><p>Your saved service centers</p></div>
+<div style="display:flex;flex-direction:column;gap:12px">
+  ${SHOPS.filter(s=>s.verified).slice(0,4).map(s=>`
+  <div class="shop-card" onclick="viewShop(${s.id})">
+    <div class="shop-img">${s.emoji}</div>
+    <div class="shop-info">
+      <div class="shop-name">${s.name} <span class="verified-badge">✓ Verified</span></div>
+      <div class="shop-category">${s.cat}</div>
+      <div class="shop-meta"><span style="color:var(--primary)">📍 ${s.dist}</span><span style="color:var(--warning)">★ ${s.rating}</span><span class="${s.open?'badge-success':'badge-danger'} badge"><div class="dot"></div>${s.open?'Open':'Closed'}</span></div>
+    </div>
+    <span style="font-size:22px;align-self:center;cursor:pointer" title="Remove from favorites" onclick="event.stopPropagation();toast('Removed from favorites')">❤️</span>
+  </div>`).join('')}
+</div>`; }
+
+function userMyReviews() { return `
+<div class="page-header"><h1>⭐ My Reviews</h1></div>
+${[{shop:'Sri Murugan CSC Center',r:5,text:'Excellent Aadhaar update service.',date:'Jun 15, 2026'},{shop:'Ravi Digital Services',r:4,text:'Good xerox quality at fair price.',date:'Jun 10, 2026'}].map(rv=>`
+<div class="review-card">
+  <div class="review-shop-tag">${rv.shop}</div>
+  <div class="stars" style="margin-bottom:6px">${'⭐'.repeat(rv.r)}</div>
+  <div class="review-text">"${rv.text}"</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px">
+    <span style="font-size:11px;color:var(--text-sec)">${rv.date}</span>
+    <div style="display:flex;gap:6px"><button class="btn btn-outline btn-sm" onclick="toast('Edit review (demo)')">✏️ Edit</button><button class="btn btn-sm" style="background:var(--danger-light);color:var(--danger);border:none" onclick="toast('Review deleted','error')">🗑 Delete</button></div>
+  </div>
+</div>`).join('')}`; }
+
+function userComplaints() { return `
+<div class="page-header"><h1>📣 My Complaints</h1></div>
+<div class="card mb-20"><div class="card-header"><div class="card-title">Lodge New Complaint</div></div><div class="card-body">
+  <div class="form-group"><label class="label">Select Shop</label><select class="input"><option>Select a shop...</option>${SHOPS.map(s=>`<option>${s.name}</option>`).join('')}</select></div>
+  <div class="form-group"><label class="label">Issue Type</label><select class="input"><option>Overcharging</option><option>Poor Service</option><option>Shop Closed</option><option>Fake Listing</option><option>Rude Behavior</option><option>Other</option></select></div>
+  <div class="form-group"><label class="label">Description</label><textarea class="input" rows="3" placeholder="Please describe the issue in detail..."></textarea></div>
+  <button class="btn btn-danger" onclick="toast('Complaint submitted successfully')">📣 Submit Complaint</button>
+</div></div>
+${[{shop:'Ravi Digital',issue:'Overcharging – charged ₹50 extra for xerox',status:'In Progress',date:'Jun 12'},{shop:'Kumar Net Café',issue:'Internet was very slow despite paying full charges',status:'Resolved',date:'Jun 5'}].map(cp=>`
+<div class="complaint-card medium">
+  <div style="display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:8px">
+    <div style="font-weight:700;font-size:14px">${cp.shop}</div>
+    <span class="badge badge-${cp.status==='Resolved'?'success':'warning'}">${cp.status}</span>
+  </div>
+  <div style="font-size:13px;color:var(--text-sec);margin-top:6px">${cp.issue}</div>
+  <div style="font-size:11px;color:var(--text-sec);margin-top:6px">${cp.date}</div>
+</div>`).join('')}`; }
+
+/* ===================== INIT ===================== */
+goTo('portal');
+</script>
+</body>
+</html>
